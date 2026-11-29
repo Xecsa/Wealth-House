@@ -1143,7 +1143,7 @@ a.footer__social:hover { background: var(--accent); color: var(--navy); }
   .pd__media { aspect-ratio: 4 / 3; }
 }
 
-/* Sell & Mortgage: recommended section on a soft sand band */
-.sell + .props { background: #F4EFE7; padding-top: 88px; padding-bottom: 112px; margin-top: 24px; }
+/* Sell & Mortgage: recommended section on a cool mist band (zodiac tint) */
+.sell + .props { background: #EEF1F7; padding-top: 88px; padding-bottom: 112px; margin-top: 24px; }
 .sell + .props .prop { border-color: rgba(30,38,64,.06); box-shadow: 0 10px 30px rgba(30,38,64,.07); }
 @media (max-width: 760px) { .sell + .props { padding-top: 56px; padding-bottom: 72px; } }
