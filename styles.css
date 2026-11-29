@@ -1192,27 +1192,60 @@ a.footer__social:hover { background: var(--accent); color: var(--navy); }
 .sell + .props .prop { border-color: rgba(30,38,64,.06); box-shadow: 0 10px 30px rgba(30,38,64,.07); }
 @media (max-width: 760px) { .sell + .props { padding-top: 56px; padding-bottom: 72px; } }
 
-/* Meet the Team: Management, Core Team, Brokers (old page order) */
-.team { background: var(--white); color: var(--ink); padding: 72px 64px 120px; }
+/* Meet the Team: Management, Core Team, Brokers, as on the old page:
+   three wide cards per row, photo on a warm beige ground, name and role on a pale strip below. */
+.team { background: var(--white); color: var(--ink); padding: 96px 64px 120px; }
 .team__group { max-width: 1180px; margin: 0 auto; }
-.team__group + .team__group { margin-top: 80px; }
-.team__title { margin: 0 0 36px; text-align: center; font-size: 28px; font-weight: 700; line-height: 1.15; }
-.team__grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 24px; }
-.member { flex: 0 1 calc((100% - 72px) / 4); }
-.member { text-align: center; }
-.member__photo { overflow: hidden; aspect-ratio: 4 / 5; border-radius: 20px; background: #e9eaee; box-shadow: 0 10px 30px rgba(20, 28, 51, .06); }
+.team__group + .team__group { margin-top: 88px; }
+.team__title { margin: 0 0 40px; text-align: center; font-size: 34px; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; color: var(--ink); }
+.team__grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+.member { flex: 0 1 calc((100% - 56px) / 3); }
+.member__card { display: block; width: 100%; padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: #f6f6f2; text-align: center; font: inherit; color: inherit; cursor: pointer; box-shadow: 0 1px 0 rgba(20,28,51,.04); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+.member__card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(20, 28, 51, .1); }
+.member__card:focus-visible { outline: 2px solid var(--zodiac); outline-offset: 4px; }
+.member__photo { display: block; aspect-ratio: 9 / 8; overflow: hidden; background: #dcd6ce; }
 .member__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.member:hover .member__photo img { transform: scale(1.04); }
-.member__name { margin: 18px 0 4px; font-size: 18px; font-weight: 600; color: var(--ink); }
-.member__role { margin: 0; font-size: 15px; color: #5b6275; }
-@media (max-width: 960px) { .member { flex-basis: calc((100% - 48px) / 3); } }
-@media (max-width: 640px) {
-  .team { padding: 48px 20px 80px; }
-  .team__group + .team__group { margin-top: 56px; }
-  .team__title { font-size: 24px; margin-bottom: 24px; }
-  .team__grid { gap: 24px 14px; }
-  .member { flex-basis: calc((100% - 14px) / 2); }
-  .member__name { font-size: 16px; margin-top: 12px; }
-  .member__role { font-size: 14px; }
+.member__card:hover .member__photo img { transform: scale(1.03); }
+.member__info { display: flex; flex-direction: column; gap: 4px; padding: 22px 16px 26px; }
+.member__name { font-size: 20px; font-weight: 600; color: var(--ink); }
+.member__card:hover .member__name { color: var(--zodiac); }
+.member__role { font-size: 15px; color: #8b7d67; }
+
+/* Profile pop-up: details and buttons on the left, photo on the right */
+.profile { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: rgba(14, 19, 35, .7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.profile[hidden] { display: none; }
+.profile__card { position: relative; width: min(1120px, 100%); max-height: calc(100vh - 48px); overflow: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px; align-items: center; padding: 40px; border-radius: 24px; background: var(--white); box-shadow: 0 40px 100px rgba(0,0,0,.3); }
+.profile__body { padding-left: 24px; }
+.profile__name { margin: 0; font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.15; }
+.profile__role { margin: 6px 0 22px; font-size: 18px; color: #8b7d67; }
+.profile__actions { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 24px; border-bottom: 1px solid #e6e8ee; }
+.profile__actions .pd__btn { padding: 0 22px; min-height: 48px; }
+.profile__quote { margin: 20px 0 0; font-size: 16px; line-height: 1.6; color: #3d4457; }
+.profile__quote:empty { display: none; }
+.profile__photo { overflow: hidden; aspect-ratio: 9 / 8; border-radius: 16px; background: #dcd6ce; }
+.profile__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.profile__close { position: absolute; top: 14px; right: 14px; z-index: 1; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #f1f2f6; color: var(--ink); cursor: pointer; transition: background .2s; }
+.profile__close:hover { background: #e4e6ec; }
+.profile__close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.profile__close:focus-visible { outline: 2px solid var(--zodiac); outline-offset: 2px; }
+
+@media (max-width: 960px) {
+  .member { flex-basis: calc((100% - 28px) / 2); }
+  .profile__card { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
+  .profile__photo { order: -1; max-width: 360px; }
+  .profile__body { padding-left: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .member__photo img { transition: none; } }
+@media (max-width: 640px) {
+  .team { padding: 56px 20px 80px; }
+  .team__group + .team__group { margin-top: 56px; }
+  .team__title { font-size: 26px; margin-bottom: 24px; }
+  .team__grid { gap: 16px 12px; }
+  .member { flex-basis: calc((100% - 12px) / 2); }
+  .member__card { border-radius: 14px; }
+  .member__info { padding: 14px 8px 16px; }
+  .member__name { font-size: 15px; }
+  .member__role { font-size: 13px; }
+  .profile__name { font-size: 26px; }
+  .profile__actions .pd__btn { flex: 1 1 calc(50% - 5px); padding: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .member__card, .member__photo img { transition: none; } }

@@ -548,3 +548,27 @@
     if (l && l.getAttribute("href") === "property.html?p=" + slug) c.remove();
   });
 })();
+
+/* Team page: clicking a member opens their profile card. */
+(() => {
+  const box = document.querySelector("[data-profile]");
+  if (!box) return;
+  const q = (s) => box.querySelector(s);
+  let last = null;
+  const close = () => { box.hidden = true; document.body.style.overflow = ""; if (last) last.focus(); };
+  document.querySelectorAll("[data-member]").forEach((b) => b.addEventListener("click", () => {
+    last = b;
+    const name = b.dataset.name, phone = b.dataset.phone;
+    q("[data-profile-name]").textContent = name;
+    q("[data-profile-role]").textContent = b.dataset.role;
+    q("[data-profile-quote]").textContent = b.dataset.quote || "";
+    const img = q("[data-profile-img]"); img.src = b.querySelector("img").src; img.alt = name;
+    q("[data-profile-call]").href = "tel:" + phone;
+    q("[data-profile-wa]").href = "https://wa.me/" + phone.replace(/\D/g, "") + "?text=" + encodeURIComponent("Hi " + name.split(" ")[0] + ", I'd like to speak with you.");
+    box.hidden = false; document.body.style.overflow = "hidden";
+    q("[data-profile-close]").focus();
+  }));
+  q("[data-profile-close]").addEventListener("click", close);
+  box.addEventListener("click", (e) => { if (e.target === box) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) close(); });
+})();
