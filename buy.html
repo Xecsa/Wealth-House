@@ -37,15 +37,69 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="page-title">
-      <img src="https://framerusercontent.com/images/WrHSfMVROWvXVreyfjdIDe2FREA.jpeg?width=1600&height=900" alt="buy property in dubai" fetchpriority="high" decoding="async">
-      <h1 class="page-hero__title" id="page-title">Properties for Sale in Dubai</h1>
+    <!-- Banner: the original Buy photo, with the home page's glass search bar as the filter. -->
+    <section class="buy-hero" aria-labelledby="page-title">
+      <img class="buy-hero__img" src="https://framerusercontent.com/images/WrHSfMVROWvXVreyfjdIDe2FREA.jpeg?width=1600&amp;height=900" alt="buy property in dubai" fetchpriority="high" decoding="async">
+      <h1 class="buy-hero__title" id="page-title">Properties for Sale in Dubai</h1>
+      <form class="search" data-filter role="search" aria-label="Filter properties">
+        <fieldset class="search__mode">
+          <legend class="sr-only">Buy or rent</legend>
+          <label><input type="radio" name="mode" value="buy" checked><span>Buy</span></label>
+          <label><input type="radio" name="mode" value="rent" data-rent="https://wealthhouseuae.com/rent-property-dubai"><span>Rent</span></label>
+        </fieldset>
+        <div class="search__field search__field--loc">
+          <label class="sr-only" for="f-location">Location</label>
+          <input id="f-location" name="location" placeholder="Community or building" autocomplete="off">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <div class="search__field">
+          <label class="sr-only" for="f-price">Price</label>
+          <select id="f-price" name="price">
+            <option value="">Price</option>
+            <option value="0-1000000">Up to AED 1M</option>
+            <option value="1000000-3000000">AED 1M to 3M</option>
+            <option value="3000000-5000000">AED 3M to 5M</option>
+            <option value="5000000-10000000">AED 5M to 10M</option>
+            <option value="10000000-">AED 10M and above</option>
+          </select>
+        </div>
+        <div class="search__field">
+          <label class="sr-only" for="f-beds">Bedrooms</label>
+          <select id="f-beds" name="beds">
+            <option value="">Bedrooms</option>
+            <option value="1">1 bed</option>
+            <option value="2">2 beds</option>
+            <option value="3">3 beds</option>
+            <option value="4">4 beds</option>
+            <option value="5">5+ beds</option>
+          </select>
+        </div>
+        <div class="search__field">
+          <label class="sr-only" for="f-type">Property type</label>
+          <select id="f-type" name="type">
+            <option value="">Property type</option>
+            <option>Apartment</option>
+            <option>Villa</option>
+          </select>
+        </div>
+        <button class="search__btn" type="submit">Search</button>
+      </form>
     </section>
 
-    <!-- Properties for sale: the listings from the original Buy page, as a grid. -->
-    <section class="props" aria-label="Properties for sale">
-      <div class="props__grid">
-        <a class="prop" href="https://wealthhouseuae.com/property/palm-jebel-ali-frond-o" style="--i:0">
+    <!-- Results on white: a count, a sort menu and the grid. -->
+    <section class="props props--light" aria-label="Properties for sale">
+      <div class="props__bar">
+        <p class="props__count" data-count aria-live="polite">8 properties</p>
+        <label class="props__sort"><span>Sort by</span>
+          <select data-sort aria-label="Sort properties">
+            <option value="featured">Featured</option>
+            <option value="high">Price: high to low</option>
+            <option value="low">Price: low to high</option>
+          </select>
+        </label>
+      </div>
+      <div class="props__grid" data-grid>
+        <a class="prop" href="https://wealthhouseuae.com/property/palm-jebel-ali-frond-o" style="--i:0" data-price="63296000" data-type="Villa" data-beds="" data-loc="Palm Jebel Ali - Frond O, Palm Jebel Ali Palm Jebel Ali" data-order="0">
           <div class="prop__media"><img src="https://framerusercontent.com/images/Blr6yXrmG5chCThroeBgDLx74vA.jpg?scale-down-to=1024" alt="Palm Jebel Ali Frond O" loading="lazy" decoding="async"><span class="prop__tag">For Sale</span></div>
           <div class="prop__info">
             <h3>Palm Jebel Ali - Frond O, Palm Jebel Ali</h3>
@@ -53,7 +107,7 @@
             <span class="prop__more">View property <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </a>
-        <a class="prop" href="https://wealthhouseuae.com/property/the-parkway-6-bedroom-villa" style="--i:1">
+        <a class="prop" href="https://wealthhouseuae.com/property/the-parkway-6-bedroom-villa" style="--i:1" data-price="37500000" data-type="Villa" data-beds="6" data-loc="The Parkway | 6 Bedroom Villa The Parkway" data-order="1">
           <div class="prop__media"><img src="https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=1024" alt="The Parkway 6 bedroom villa" loading="lazy" decoding="async"><span class="prop__tag">For Sale</span></div>
           <div class="prop__info">
             <h3>The Parkway | 6 Bedroom Villa</h3>
@@ -61,7 +115,7 @@
             <span class="prop__more">View property <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </a>
-        <a class="prop" href="https://wealthhouseuae.com/property/farm-gardens-ii-4-bedroom-villa" style="--i:2">
+        <a class="prop" href="https://wealthhouseuae.com/property/farm-gardens-ii-4-bedroom-villa" style="--i:2" data-price="8400000" data-type="Villa" data-beds="4" data-loc="Farm Gardens II | 4 Bedroom Villa Farm Gardens II The Valley" data-order="2">
           <div class="prop__media"><img src="https://framerusercontent.com/images/b8QOyUMj0Zwa662S1yKNQZ0jlYY.jpeg?scale-down-to=1024" alt="Farm Gardens II 4 bedroom villa" loading="lazy" decoding="async"><span class="prop__tag">For Sale</span></div>
           <div class="prop__info">
             <h3>Farm Gardens II | 4 Bedroom Villa</h3>
@@ -69,7 +123,7 @@
             <span class="prop__more">View property <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </a>
-        <a class="prop" href="https://wealthhouseuae.com/property/farm-gardens-1-4-bedroom-villa" style="--i:3">
+        <a class="prop" href="https://wealthhouseuae.com/property/farm-gardens-1-4-bedroom-villa" style="--i:3" data-price="8000000" data-type="Villa" data-beds="4" data-loc="Farm Gardens | 4 Bedroom Villa Farm Gardens The Valley" data-order="3">
           <div class="prop__media"><img src="https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=1024" alt="Farm Gardens 4 bedroom villa" loading="lazy" decoding="async"><span class="prop__tag">For Sale</span></div>
           <div class="prop__info">
             <h3>Farm Gardens | 4 Bedroom Villa</h3>
@@ -77,7 +131,7 @@
             <span class="prop__more">View property <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </a>
-        <a class="prop" href="https://wealthhouseuae.com/property/the-address-residence-fountain-views-1" style="--i:4">
+        <a class="prop" href="https://wealthhouseuae.com/property/the-address-residence-fountain-views-1" style="--i:4" data-price="6750000" data-type="Apartment" data-beds="" data-loc="The Address Residence Fountain Views 1 Downtown Dubai Address Fountain Views" data-order="4">
           <div class="prop__media"><img src="https://framerusercontent.com/images/i6GJ0r94I6vxcuKjOwalEHDWyI.png?scale-down-to=1024" alt="The Address Residence Fountain Views 1" loading="lazy" decoding="async"><span class="prop__tag">For Sale</span></div>
           <div class="prop__info">
             <h3>The Address Residence Fountain Views 1</h3>
@@ -85,7 +139,7 @@
             <span class="prop__more">View property <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </a>
-        <a class="prop" href="https://wealthhouseuae.com/property/grand-polo-club-and-resort" style="--i:5">
+        <a class="prop" href="https://wealthhouseuae.com/property/grand-polo-club-and-resort" style="--i:5" data-price="5399999" data-type="Villa" data-beds="" data-loc="Grand Polo Club and Resort Grand Polo Club" data-order="5">
           <div class="prop__media"><img src="https://framerusercontent.com/images/t2dfxEqENn11pZDlPKEN4F6NU4.png?scale-down-to=1024" alt="Grand Polo Club and Resort" loading="lazy" decoding="async"><span class="prop__tag">For Sale</span></div>
           <div class="prop__info">
             <h3>Grand Polo Club and Resort</h3>
@@ -93,7 +147,7 @@
             <span class="prop__more">View property <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </a>
-        <a class="prop" href="https://wealthhouseuae.com/property/the-address-residence-fountain-views-1-1-bedroom-apartment" style="--i:6">
+        <a class="prop" href="https://wealthhouseuae.com/property/the-address-residence-fountain-views-1-1-bedroom-apartment" style="--i:6" data-price="3700000" data-type="Apartment" data-beds="1" data-loc="The Address Residence Fountain Views 1 Downtown Dubai Address Fountain Views" data-order="6">
           <div class="prop__media"><img src="https://framerusercontent.com/images/5QKqa8hSmUa9MSlTZi3DHxHlY.png?scale-down-to=1024" alt="The Address Residence Fountain Views 1, 1 bedroom apartment" loading="lazy" decoding="async"><span class="prop__tag">For Sale</span></div>
           <div class="prop__info">
             <h3>The Address Residence Fountain Views 1</h3>
@@ -101,7 +155,7 @@
             <span class="prop__more">View property <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </a>
-        <a class="prop" href="https://wealthhouseuae.com/property/eden-4-bedroom-villa" style="--i:7">
+        <a class="prop" href="https://wealthhouseuae.com/property/eden-4-bedroom-villa" style="--i:7" data-price="3499000" data-type="Villa" data-beds="4" data-loc="Eden Eden The Valley" data-order="7">
           <div class="prop__media"><img src="https://framerusercontent.com/images/9BIgdbcLQc8aq9txzWL6bYJqYjk.png?scale-down-to=1024" alt="Eden 4 bedroom villa" loading="lazy" decoding="async"><span class="prop__tag">For Sale</span></div>
           <div class="prop__info">
             <h3>Eden</h3>
@@ -109,6 +163,10 @@
             <span class="prop__more">View property <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </a>
+      </div>
+      <div class="props__empty" data-empty hidden>
+        <p>No properties match these filters.</p>
+        <button type="button" data-clear>Clear filters</button>
       </div>
     </section>
   </main>
