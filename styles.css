@@ -825,8 +825,10 @@ h2 em {
 .featured { position: relative; overflow: hidden; color: var(--white); background: var(--navy); }
 .featured__slide { position: absolute; inset: 0; display: block; color: inherit; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 0s linear 1s; }
 .featured__slide.is-active { opacity: 1; visibility: visible; transition: opacity 1s ease; }
-.featured__slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 7s ease-out; }
-.featured__slide.is-active img { transform: scale(1); }
+.featured__slide img { width: 100%; height: 100%; object-fit: cover; transform-origin: 0 0; transform: scale(calc(var(--crop, 1) * 1.04)); transition: transform 1.6s ease-out; }
+.featured__slide.is-active img { transform: scale(var(--crop, 1)); }
+/* The Parkway Vistas photo has a navy block baked into its bottom-right corner: crop it out */
+.featured__slide--crop img { --crop: 1.22; }
 /* A soft shade only behind the words, so the photo stays clean. */
 .featured__slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 14, 28, .28) 0%, rgba(10, 14, 28, 0) 22%, rgba(10, 14, 28, 0) 50%, rgba(10, 14, 28, .55) 100%); }
 .featured__info { position: absolute; z-index: 1; left: 64px; right: 64px; bottom: 72px; text-align: center; }
