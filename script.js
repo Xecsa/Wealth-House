@@ -368,7 +368,7 @@
     const cards = Array.from(stack.children);
     const n = cards.length;
     if (n < 2) return;
-    let i = 0;
+    let i = 0, move = 0;
     const show = () => {
       cards.forEach((c, k) => {
         const pos = (k - i + n) % n;
@@ -386,8 +386,11 @@
       const hadFocus = document.activeElement === leaving;
       i = (i + d + n) % n;
       if (d > 0 && motionOK) {
-        leaving.classList.add("is-shuffling");
-        leaving.addEventListener("animationend", () => leaving.classList.remove("is-shuffling"), { once: true });
+        // Rotate through the four shuffle moves.
+        move = (move % 4) + 1;
+        const cls = "shuffle-" + move;
+        leaving.classList.add("is-shuffling", cls);
+        leaving.addEventListener("animationend", () => leaving.classList.remove("is-shuffling", cls), { once: true });
       }
       show();
       if (hadFocus) cards[i].focus({ preventScroll: true });
