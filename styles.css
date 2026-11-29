@@ -755,6 +755,11 @@ h2 em {
 }
 /* Cards behind the front one: tilted and peeking out above and to the left. Every card carries
    its own review, so the card that comes forward already shows the next one. */
+/* Mirrored stack: the back cards swap sides, so a card that leaves to the right settles on the right. */
+.deck.is-mirror .review {
+  --t-next: translate(-26px, -30px) rotate(-3deg) scale(.96);
+  --t-prev: translate(44px, 26px) rotate(4.5deg) scale(.96);
+}
 .review:not(.is-front) { box-shadow: 0 10px 30px rgba(25, 42, 84, .08); pointer-events: none; }
 .review.is-next { z-index: 1; transform: var(--t-next); }
 .review.is-prev { z-index: 0; transform: var(--t-prev); }
@@ -766,8 +771,9 @@ h2 em {
 }
 
 /* Shuffle: the front card leaves the stack and tucks in at the back. Four moves take turns,
-   so the deck never feels mechanical: off to the right, off to the left, up and over, and a
-   spin under. Each one keeps its text while it moves. */
+   so the deck never feels mechanical: off to the right, off to the left, a spin to the right and
+   up and over to the left. Moves that leave to the right settle on the right (the stack mirrors),
+   moves that leave to the left settle on the left. Each card keeps its text while it moves. */
 .review.is-shuffling { animation: .85s cubic-bezier(.4,.1,.2,1) both; }
 .review.shuffle-1 { animation-name: shuffle-right; }
 .review.shuffle-2 { animation-name: shuffle-left; }
@@ -844,6 +850,10 @@ h2 em {
     min-height: 300px; padding: 30px 24px 26px; border-radius: 24px;
   }
   .review blockquote p { font-size: 16px; }
+  .deck.is-mirror .review {
+    --t-next: translate(-10px, -20px) rotate(-2deg) scale(.96);
+    --t-prev: translate(12px, 18px) rotate(3deg) scale(.96);
+  }
   .review__avatar { width: 52px; height: 52px; }
 }
 @media (prefers-reduced-motion: reduce) {
