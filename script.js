@@ -386,9 +386,12 @@
       const hadFocus = document.activeElement === leaving;
       i = (i + d + n) % n;
       if (d > 0 && motionOK) {
-        // Rotate through the four shuffle moves.
-        move = (move % 4) + 1;
-        const cls = "shuffle-" + move;
+        // Rotate through four shuffle moves. Moves that leave to the right settle on the right
+        // side of the stack, moves that leave to the left settle on the left.
+        const MOVES = [["shuffle-1", true], ["shuffle-2", false], ["shuffle-4", true], ["shuffle-3", false]];
+        const [cls, mirror] = MOVES[move % MOVES.length];
+        move += 1;
+        stack.classList.toggle("is-mirror", mirror);
         leaving.classList.add("is-shuffling", cls);
         leaving.addEventListener("animationend", () => leaving.classList.remove("is-shuffling", cls), { once: true });
       }
