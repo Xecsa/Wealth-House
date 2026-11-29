@@ -21,5 +21,11 @@ Clicks on elements with `data-track` and key actions (search, save, filter, vide
 
 ## To confirm before launch
 
-- WhatsApp reply hours (shown as 9 am to 9 pm Dubai time).
-- Area tiles link to Buy / Rent until area guide pages exist; area photos are from Unsplash.
+Left off the page until the client confirms them (no invented facts):
+- RERA ORN / agency licence number, office address and opening hours in Dubai time (footer, trust strip).
+- WhatsApp reply hours or a reply-time target; whether video viewings are offered; "one agent from first message to keys".
+- DLD permit number / Madmoun QR and "updated" date for each featured home, and missing sizes (Farm Gardens x2, Palm Jebel Ali plot).
+- Whether the Buy / Rent pages read `location`, `type`, `price`, `status` query parameters (search, chips and area tiles send them).
+- The privacy policy URL (current link looks malformed), the source of the reviews (e.g. Google) and titles for the two YouTube tours.
+- A form endpoint if enquiries should also send in place, not only by WhatsApp hand-off.
+- Area photos are from Unsplash; replace with the client's own.

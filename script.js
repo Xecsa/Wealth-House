@@ -23,8 +23,37 @@
   };
   document.addEventListener("click", (e) => {
     const el = e.target.closest("[data-track]");
-    if (el && el.dataset.track) track(el.dataset.track);
+    if (el && el.dataset.track) track(el.dataset.track, el.dataset.listing ? { listing: el.dataset.listing } : null);
   });
+
+  // ---------- Hero video: optional, pausable, never on phones, reduced motion or data saver ----------
+  const video = document.querySelector(".hero__video");
+  const pauseBtn = document.querySelector("[data-hero-pause]");
+  if (video && pauseBtn && video.dataset.src) {
+    const conn = navigator.connection || {};
+    const allowed = window.matchMedia("(min-width: 641px)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || "");
+    if (allowed) {
+      const label = pauseBtn.querySelector("span");
+      const setPaused = (paused) => {
+        pauseBtn.setAttribute("aria-pressed", String(paused));
+        label.textContent = paused ? "Play video" : "Pause video";
+      };
+      video.addEventListener("playing", () => { video.classList.add("is-playing"); pauseBtn.hidden = false; }, { once: true });
+      video.addEventListener("error", () => { video.hidden = true; pauseBtn.hidden = true; });
+      const source = document.createElement("source");
+      source.src = video.dataset.src; source.type = "video/mp4";
+      source.addEventListener("error", () => { video.hidden = true; pauseBtn.hidden = true; });
+      video.append(source);
+      video.hidden = false;
+      const p = video.play();
+      if (p && p.catch) p.catch(() => { video.hidden = true; });
+      pauseBtn.addEventListener("click", () => {
+        if (video.paused) { video.play(); setPaused(false); } else { video.pause(); setPaused(true); }
+      });
+    }
+  }
 
   // ---------- Header ----------
   const nav = document.getElementById("nav");
@@ -44,6 +73,8 @@
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+  // Keyboard users must never tab into a header that is slid out of view.
+  nav.addEventListener("focusin", () => nav.classList.remove("is-hidden"));
 
   const setMenu = (open) => {
     nav.classList.toggle("is-open", open);
@@ -55,6 +86,17 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
   // ---------- Search ----------
+  // One place builds result URLs, so the form, the last-search chip and quick searches agree.
+  const searchUrl = (s) => {
+    const params = new URLSearchParams();
+    if (s.location) params.set("location", s.location);
+    if (s.type) params.set("type", s.type);
+    if (s.budget) params.set("price", s.budget);
+    if (s.mode === "offplan") params.set("status", "off-plan");
+    const base = s.mode === "rent" ? RENT_URL : BUY_URL;
+    const qs = params.toString();
+    return qs ? base + "?" + qs : base;
+  };
   const BUDGETS = {
     buy: [
       ["", "Any price"], ["0-1000000", "Up to AED 1M"], ["1000000-3000000", "AED 1M to 3M"],
@@ -80,20 +122,11 @@
     const setMode = (next) => {
       mode = next;
       tabs.forEach((t) => {
-        const on = t.dataset.mode === mode;
-        t.setAttribute("aria-selected", String(on));
-        t.tabIndex = on ? 0 : -1;
+        t.setAttribute("aria-pressed", String(t.dataset.mode === mode));
       });
       fillBudget();
     };
-    tabs.forEach((t, i) => {
-      t.addEventListener("click", () => setMode(t.dataset.mode));
-      t.addEventListener("keydown", (e) => {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
-        next.focus(); setMode(next.dataset.mode);
-      });
-    });
+    tabs.forEach((t) => t.addEventListener("click", () => setMode(t.dataset.mode)));
     setMode("buy");
 
     form.addEventListener("submit", (e) => {
@@ -109,14 +142,7 @@
       store.set("wh:lastSearch", search);
       track("search_submit", { mode: search.mode, location: search.location, type: search.type, budget: search.budget });
 
-      const params = new URLSearchParams();
-      if (search.location) params.set("location", search.location);
-      if (search.type) params.set("type", search.type);
-      if (search.budget) params.set("price", search.budget);
-      if (mode === "offplan") params.set("status", "off-plan");
-      const base = mode === "rent" ? RENT_URL : BUY_URL;
-      const qs = params.toString();
-      window.location.href = qs ? base + "?" + qs : base;
+      window.location.href = searchUrl(search);
     });
   }
 
@@ -130,7 +156,8 @@
     if (last.location) words.push("in " + last.location);
     const a = document.createElement("a");
     a.className = "chip chip--last";
-    a.href = last.mode === "rent" ? RENT_URL : BUY_URL;
+    a.href = searchUrl(last);
+    a.dataset.track = "chip_last_search";
     a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>';
     a.append(document.createTextNode(words.join(" ")));
     a.setAttribute("aria-label", "Your last search: " + words.join(" "));
@@ -139,8 +166,39 @@
     label.textContent = "Last search:";
     const popular = document.createElement("span");
     popular.className = "chips__label";
-    popular.textContent = "Popular:";
+    popular.textContent = "Quick searches:";
     a.after(popular);
+  }
+
+  // Recently viewed homes: kept on this device only, shown only when there are some.
+  const RECENT_KEY = "wh:recent";
+  document.querySelectorAll(".card__link[data-listing]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const card = link.closest(".card");
+      const title = card.querySelector("h3") ? card.querySelector("h3").textContent.trim() : link.getAttribute("aria-label");
+      const list = store.get(RECENT_KEY, []).filter((r) => r && r.id !== link.dataset.listing);
+      list.unshift({ id: link.dataset.listing, title: title, url: link.href });
+      store.set(RECENT_KEY, list.slice(0, 3));
+      track("listing_open", { listing: link.dataset.listing });
+    });
+  });
+  const recent = store.get(RECENT_KEY, []).filter((r) => r && r.title && /^https:\/\//.test(r.url || ""));
+  if (chips && recent.length) {
+    const label = document.createElement("span");
+    label.className = "chips__label";
+    label.textContent = "Recently viewed:";
+    chips.prepend(label);
+    let anchor = label;
+    recent.forEach((r) => {
+      const a = document.createElement("a");
+      a.className = "chip chip--last";
+      a.href = r.url;
+      a.dataset.track = "chip_recent";
+      a.dataset.listing = r.id;
+      a.textContent = r.title;
+      anchor.after(a);
+      anchor = a;
+    });
   }
 
   // ---------- Featured homes filter ----------
@@ -213,13 +271,31 @@
       const lines = [
         "Hello Wealth House,",
         "My name is " + String(d.get("name")).trim() + ".",
-        "I'm interested in: " + String(d.get("need")).replace(/^To /, "").toLowerCase() + ".",
-        "My phone: " + String(d.get("phone")).trim()
+        "I'm interested in: " + String(d.get("need")).replace(/^To /, "").toLowerCase() + "."
       ];
+      const phone = String(d.get("phone") || "").trim();
+      if (phone) lines.push("Please call me on " + phone + ".");
       const extra = String(d.get("comments") || "").trim();
       if (extra) lines.push(extra);
-      track("lead_submit", { need: d.get("need") });
-      window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+      const href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+      track("lead_handoff_whatsapp", { need: d.get("need"), page: "home" });
+      window.open(href, "_blank", "noopener");
+
+      // Post-completion: the message is not sent until the visitor presses send in WhatsApp. Say so in place.
+      const status = contact.querySelector("[data-contact-status]");
+      if (status) {
+        status.replaceChildren();
+        const strong = document.createElement("strong");
+        strong.textContent = "One more step: press send in WhatsApp";
+        const p = document.createElement("p");
+        p.append("We opened WhatsApp with your message filled in. If it didn't open, ");
+        const a = document.createElement("a");
+        a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = "open WhatsApp again";
+        a.dataset.track = "lead_handoff_retry";
+        p.append(a, " or call +971 56 668 8433.");
+        status.append(strong, p);
+        status.hidden = false;
+      }
     });
   }
 })();
