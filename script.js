@@ -462,12 +462,9 @@
   const name = d.title.replace(/\s*\|\s*/g, ", ");
   document.title = d.title + " | Wealth House";
   $("[data-pd-title]").textContent = d.title;
-  $("[data-pd-crumb]").textContent = d.title;
-  const back = $("[data-pd-back]");
-  if (d.status === "Rent") { back.textContent = "Rent"; back.href = "rent.html"; }
   const img = $("[data-pd-img]"); img.src = d.img; img.alt = d.alt;
+  $("[data-pd-photos]").href = d.img;
   $("[data-pd-loc]").textContent = d.loc;
-  $("[data-pd-status]").textContent = d.status === "Rent" ? "For Rent" : "For Sale";
   $("[data-pd-price]").textContent = d.price;
   const tpl = document.querySelector('.props .prop__stats');
   const icons = tpl ? [...tpl.querySelectorAll("svg")].map((s) => s.outerHTML) : [];
@@ -488,6 +485,8 @@
   $("[data-pd-role]").textContent = agent.role;
   if (d.agent) { const a = $("[data-pd-agent-img]"); a.replaceWith(Object.assign(document.createElement("span"), { className: "pd__initials", textContent: agent.name.split(" ").map((w) => w[0]).join("").slice(0, 2) })); }
   $("[data-pd-call]").href = "tel:" + agent.phone;
+  $("[data-pd-call]").setAttribute("aria-label", "Call " + agent.name);
+  $("[data-pd-wa]").setAttribute("aria-label", "WhatsApp " + agent.name);
   $("[data-pd-wa]").href = "https://wa.me/" + agent.phone.replace(/\D/g, "") + "?text=" + encodeURIComponent("Hi, I'm interested in " + name);
   $("[data-pd-map]").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(d.loc);
   document.querySelectorAll('.props .prop').forEach((c) => {
