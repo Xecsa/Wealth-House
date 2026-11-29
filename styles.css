@@ -727,10 +727,11 @@ h2 em {
 
 /* ---------- Google reviews (section 4): a stack of cards; click the card to shuffle ---------- */
 .reviews { padding: 120px 60px 140px; overflow-x: clip; }
-.reviews__head, .deck { max-width: 760px; margin: 0 auto; }
-.reviews__head { display: flex; justify-content: center; margin-bottom: 56px; }
-.reviews__source { display: inline-flex; align-items: center; gap: 12px; margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3; letter-spacing: 0; color: var(--ink); }
+.reviews__head, .deck { max-width: 960px; margin: 0 auto; }
+.reviews__head { display: flex; justify-content: center; margin-bottom: 72px; }
+.reviews__source { display: inline-flex; align-items: center; gap: 18px; margin: 0; font-size: 64px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; letter-spacing: 0; color: var(--ink); }
 .g-logo { width: 22px; height: 22px; flex: none; }
+.reviews__source .g-logo { width: .8em; height: .8em; }
 
 /* Every card sits in the same grid cell, so the stack keeps the height of the longest review
    and the section never jumps. Shorter reviews sit centred in that space. */
@@ -738,9 +739,9 @@ h2 em {
 .review {
   --t-next: translate(26px, -30px) rotate(3deg) scale(.96);
   --t-prev: translate(-44px, 26px) rotate(-4.5deg) scale(.96);
-  grid-area: 1 / 1; align-self: center; min-height: 360px; margin: 0;
+  grid-area: 1 / 1; align-self: center; min-height: 460px; margin: 0;
   display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
-  padding: 48px 52px 40px; border-radius: 28px;
+  padding: 64px 72px 56px; border-radius: 32px;
   /* A whisper of the brand navy, so the white card feels warm rather than stark. */
   background: linear-gradient(155deg, #ffffff 0%, #f3f5fa 55%, #e9edf6 100%);
   border: 1px solid rgba(25, 42, 84, .08);
@@ -760,25 +761,64 @@ h2 em {
   .deck:hover .review.is-front { transform: translateY(-4px) rotate(-.4deg); }
 }
 
-/* Shuffle: the front card lifts off to the right, then tucks in at the back of the stack. */
-.review.is-shuffling { animation: shuffle .85s cubic-bezier(.4,.1,.2,1) both; }
-@keyframes shuffle {
+/* Shuffle: the front card leaves the stack and tucks in at the back. Four moves take turns,
+   so the deck never feels mechanical: off to the right, off to the left, up and over, and a
+   spin under. Each one keeps its text while it moves. */
+.review.is-shuffling { animation: .85s cubic-bezier(.4,.1,.2,1) both; }
+.review.shuffle-1 { animation-name: shuffle-right; }
+.review.shuffle-2 { animation-name: shuffle-left; }
+.review.shuffle-3 { animation-name: shuffle-up; animation-duration: .95s; }
+.review.shuffle-4 { animation-name: shuffle-spin; animation-duration: 1s; }
+@keyframes shuffle-right {
   0%   { transform: none; z-index: 3; }
   45%  { transform: translate(62%, -8%) rotate(10deg) scale(.98); z-index: 3; }
   55%  { z-index: 0; }
   100% { transform: var(--t-prev); z-index: 0; }
 }
+@keyframes shuffle-left {
+  0%   { transform: none; z-index: 3; }
+  45%  { transform: translate(-62%, -6%) rotate(-11deg) scale(.98); z-index: 3; }
+  55%  { z-index: 0; }
+  100% { transform: var(--t-prev); z-index: 0; }
+}
+@keyframes shuffle-up {
+  0%   { transform: none; z-index: 3; }
+  40%  { transform: translateY(-58%) rotate(-3deg) scale(.94); z-index: 3; }
+  52%  { z-index: 0; }
+  100% { transform: var(--t-prev); z-index: 0; }
+}
+@keyframes shuffle-spin {
+  0%   { transform: none; z-index: 3; }
+  25%  { transform: translate(18%, 4%) rotate(9deg) scale(.97); z-index: 3; }
+  50%  { transform: translate(34%, 12%) rotate(22deg) scale(.9); z-index: 3; }
+  58%  { z-index: 0; }
+  100% { transform: var(--t-prev); z-index: 0; }
+}
+@media (max-width: 640px) {
+  @keyframes shuffle-right {
+    0%   { transform: none; z-index: 3; }
+    45%  { transform: translate(40%, -6%) rotate(8deg) scale(.98); z-index: 3; }
+    55%  { z-index: 0; }
+    100% { transform: var(--t-prev); z-index: 0; }
+  }
+  @keyframes shuffle-left {
+    0%   { transform: none; z-index: 3; }
+    45%  { transform: translate(-40%, -5%) rotate(-8deg) scale(.98); z-index: 3; }
+    55%  { z-index: 0; }
+    100% { transform: var(--t-prev); z-index: 0; }
+  }
+}
 
 .review blockquote { margin: 0; }
-.review blockquote p { margin: 0; font-size: 20px; line-height: 1.55; font-style: italic; color: var(--ink); }
-.review blockquote p + p { margin-top: 16px; }
+.review blockquote p { margin: 0; font-size: 24px; line-height: 1.55; font-style: italic; color: var(--ink); }
+.review blockquote p + p { margin-top: 20px; }
 .review figcaption { display: flex; align-items: center; gap: 18px; }
 .review__avatar {
-  display: grid; place-items: center; width: 60px; height: 60px; flex: none; border-radius: 50%;
-  background: var(--zodiac); color: var(--white); font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1;
+  display: grid; place-items: center; width: 68px; height: 68px; flex: none; border-radius: 50%;
+  background: var(--zodiac); color: var(--white); font-family: var(--serif); font-size: 30px; font-weight: 600; line-height: 1;
 }
 .review__who { display: grid; gap: 6px; }
-.review__who strong { font-size: 17px; font-weight: 600; color: var(--ink); }
+.review__who strong { font-size: 19px; font-weight: 600; color: var(--ink); }
 .review .stars {
   justify-self: start; padding: 3px 12px; border: 1px solid rgba(25, 42, 84, .22); border-radius: 999px;
   color: #b7791f; font-size: 13px; letter-spacing: 2px; line-height: 1.4;
@@ -786,25 +826,21 @@ h2 em {
 
 @media (max-width: 960px) {
   .reviews { padding: 90px 32px 110px; }
-  .review { padding: 40px 40px 34px; }
-  .review blockquote p { font-size: 18px; }
+  .reviews__source { font-size: 48px; }
+  .review { min-height: 400px; padding: 48px 44px 40px; }
+  .review blockquote p { font-size: 20px; }
 }
 @media (max-width: 640px) {
   .reviews { padding: 64px 24px 84px; }
-  .reviews__head { margin-bottom: 40px; }
+  .reviews__head { margin-bottom: 48px; }
+  .reviews__source { font-size: 36px; gap: 12px; }
   .review {
     --t-next: translate(10px, -20px) rotate(2deg) scale(.96);
     --t-prev: translate(-12px, 18px) rotate(-3deg) scale(.96);
-    min-height: 300px; padding: 30px 24px 26px; border-radius: 24px;
+    min-height: 340px; padding: 32px 26px 28px; border-radius: 26px;
   }
-  .review blockquote p { font-size: 16px; }
+  .review blockquote p { font-size: 17px; }
   .review__avatar { width: 52px; height: 52px; font-size: 22px; }
-  @keyframes shuffle {
-    0%   { transform: none; z-index: 3; }
-    45%  { transform: translate(40%, -6%) rotate(8deg) scale(.98); z-index: 3; }
-    55%  { z-index: 0; }
-    100% { transform: var(--t-prev); z-index: 0; }
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .review { transition: none; }
