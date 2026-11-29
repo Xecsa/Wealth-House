@@ -466,13 +466,18 @@ h2 em {
 .quote__card {
   --open: 1;                                   /* 0 = just entering, 1 = settled; driven by script.js */
   position: relative; overflow: hidden; display: grid; place-items: center;
-  --card-r: 80px;
+  --card-r: 60px;
   max-width: 1320px; margin: 0 auto; height: 660px; border-radius: var(--card-r);
   background: var(--navy); isolation: isolate;
   /* Keep the rounded corners while the photo is scaled (Safari and Chrome can drop
      overflow clipping on corners during a transform). */
   clip-path: inset(0 round var(--card-r)); -webkit-mask-image: -webkit-radial-gradient(white, black);
   transform: translateZ(0);
+}
+/* Smooth "squircle" corners like the reference, where the browser supports it
+   (Chrome and Edge today). Others keep regular round corners at the same radius. */
+@supports (corner-shape: squircle) {
+  .quote__card { corner-shape: squircle; clip-path: none; -webkit-mask-image: none; }
 }
 .quote__img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
@@ -487,11 +492,11 @@ h2 em {
 }
 @media (max-width: 960px) {
   .quote { padding: 60px 20px; }
-  .quote__card { height: 460px; --card-r: 56px; }
+  .quote__card { height: 460px; --card-r: 44px; }
   .quote blockquote { font-size: 30px; }
 }
 @media (max-width: 640px) {
-  .quote__card { --card-r: 40px; }
+  .quote__card { --card-r: 32px; }
   .quote blockquote { font-size: 24px; }
 }
 @media (prefers-reduced-motion: no-preference) {
