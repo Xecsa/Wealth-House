@@ -507,11 +507,15 @@ h2 em {
   .quote__card:hover blockquote { transform: translateY(-4px); }
 }
 
-/* Word-by-word light-up (scroll driven, set up by script.js only when motion is allowed) */
-.w { transition: opacity .5s ease; }
+/* Word-by-word appear (set up by script.js only when motion is allowed) */
+/* Words rise into place, softly unblurring, when the statement appears (played once). */
+.w { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-on [data-words].is-split .w { opacity: .32; }
-  .reveal-on [data-words].is-split .w.is-lit { opacity: 1; }
+  .reveal-on [data-words].is-split .w {
+    opacity: 0; transform: translateY(0.45em); filter: blur(6px);
+    transition: opacity .9s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1), filter .9s ease;
+  }
+  .reveal-on [data-words].is-split.is-in .w { opacity: 1; transform: none; filter: none; }
 }
 
 /* ---------- Reviews ---------- */

@@ -298,7 +298,7 @@
     if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", showAll);
   }
 
-  // Split the mission statement into words so they can light up as it scrolls through the view.
+  // Split the mission statement into words so they can rise in, one after another, when it appears.
   const words = motionOK ? document.querySelector("[data-words]") : null;
   let wordEls = [];
   if (words) {
@@ -311,18 +311,26 @@
       const span = document.createElement("span");
       span.className = "w"; span.setAttribute("aria-hidden", "true");
       span.textContent = w;
+      span.style.transitionDelay = (i * 55) + "ms";
       words.append(span);
       if (i < all.length - 1) words.append(" ");
     });
     words.classList.add("is-split");
     wordEls = Array.from(words.querySelectorAll(".w"));
+    // Play once, when most of the statement is in view.
+    const wordIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { words.classList.add("is-in"); wordIO.disconnect(); }
+      });
+    }, { threshold: 0.6 });
+    wordIO.observe(words);
+    window.addEventListener("hashchange", () => words.classList.add("is-in"));
   }
 
   // Mission card: the photo eases out from a zoom as the card travels up the view.
   const quoteCard = motionOK ? document.querySelector("[data-quote] .quote__card") : null;
 
   let ticking = false;
-  let litCount = 0;
   const onMotionFrame = () => {
     ticking = false;
     const vh = window.innerHeight;
@@ -333,16 +341,8 @@
       const eased = 1 - Math.pow(1 - p, 2);
       quoteCard.style.setProperty("--open", eased.toFixed(3));
     }
-    if (wordEls.length) {
-      const r = words.getBoundingClientRect();
-      // 0 when the statement's top is just inside the view, 1 once it reaches about the middle.
-      const p = Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.42)));
-      // One way only: once a word is lit it stays lit, so scrolling back up never dims the statement.
-      const lit = Math.max(litCount, Math.round(p * wordEls.length));
-      if (lit !== litCount) { litCount = lit; wordEls.forEach((w, i) => w.classList.toggle("is-lit", i < lit)); }
-    }
   };
-  if (wordEls.length || quoteCard) {
+  if (quoteCard) {
     const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(onMotionFrame); } };
     window.addEventListener("scroll", req, { passive: true });
     window.addEventListener("resize", req);
