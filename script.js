@@ -459,37 +459,68 @@
   const slug = new URLSearchParams(location.search).get("p");
   const d = all[slug] || all[Object.keys(all)[0]];
   const $ = (s) => root.querySelector(s);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const name = d.title.replace(/\s*\|\s*/g, ", ");
   document.title = d.title + " | Wealth House";
   $("[data-pd-title]").textContent = d.title;
-  const img = $("[data-pd-img]"); img.src = d.img; img.alt = d.alt;
-  $("[data-pd-photos]").href = d.img;
   $("[data-pd-loc]").textContent = d.loc;
   $("[data-pd-price]").textContent = d.price;
-  const tpl = document.querySelector('.props .prop__stats');
+
+  // Gallery: big photo on the left, two stacked on the right when the listing has them.
+  const photos = [d.img].concat(d.gallery || []);
+  const img = $("[data-pd-img]"); img.src = d.img; img.alt = d.alt;
+  const gallery = $("[data-pd-gallery]");
+  if (photos.length >= 3) {
+    gallery.classList.add("pd__gallery--grid");
+    photos.slice(1, 3).forEach((src, i) => {
+      const f = el("figure", "pd__shot"); const im = el("img"); im.src = src; im.alt = d.alt + " photo " + (i + 2); im.loading = "lazy"; f.appendChild(im);
+      gallery.insertBefore(f, $("[data-pd-photos]"));
+    });
+  }
+  const viewer = $("[data-pd-viewer]") || document.querySelector("[data-pd-viewer]");
+  const grid = viewer.querySelector("[data-pd-viewer-grid]");
+  photos.forEach((src, i) => { const im = el("img"); im.src = src; im.alt = d.alt + " photo " + (i + 1); im.loading = "lazy"; grid.appendChild(im); });
+  const close = () => { viewer.hidden = true; document.body.style.overflow = ""; $("[data-pd-photos]").focus(); };
+  $("[data-pd-photos]").addEventListener("click", () => { viewer.hidden = false; document.body.style.overflow = "hidden"; viewer.querySelector("[data-pd-close]").focus(); });
+  viewer.querySelector("[data-pd-close]").addEventListener("click", close);
+  viewer.addEventListener("click", (e) => { if (e.target === viewer) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !viewer.hidden) close(); });
+
+  // Specs, written the way the old page writes them ("6 Bedrooms + Maids", "8 Bathrooms").
+  const tpl = document.querySelector(".props .prop__stats");
   const icons = tpl ? [...tpl.querySelectorAll("svg")].map((s) => s.outerHTML) : [];
   const stats = [];
-  if (d.beds) stats.push([icons[0] || "", d.beds + (/^\d+$/.test(d.beds) ? (d.beds === "1" ? " Bedroom" : " Bedrooms") : "")]);
+  if (d.beds) { const m = d.beds.match(/^(\d+)(.*)$/); stats.push([icons[0] || "", m ? m[1] + (m[1] === "1" ? " Bedroom" : " Bedrooms") + m[2] : d.beds]); }
   if (d.baths) stats.push([icons[1] || "", d.baths + (d.baths === "1" ? " Bathroom" : " Bathrooms")]);
   if (d.size) stats.push([icons[2] || "", d.size.replace(/^AED:/, "AED ")]);
-  $("[data-pd-stats]").innerHTML = stats.map(([i, t]) => "<li>" + i + "<span></span></li>").join("");
-  [...$("[data-pd-stats]").querySelectorAll("span")].forEach((s, n) => { s.textContent = stats[n][1]; });
-  if (d.desc) { const p = $("[data-pd-desc]"); p.textContent = d.desc; p.hidden = false; }
+  const ul = $("[data-pd-stats]");
+  stats.forEach(([i, t]) => { const li = el("li"); li.innerHTML = i; li.appendChild(el("span", "", t)); ul.appendChild(li); });
+
+  // Description: plain text, or blocks of paragraphs, sub-headings and bullet lists.
+  const desc = $("[data-pd-desc]");
+  const blocks = Array.isArray(d.desc) ? d.desc : (d.desc ? [d.desc] : []);
+  if (!Array.isArray(d.desc)) blocks.push("To book your viewing, or learn more information about this listing, please do not hesitate to contact us.");
+  blocks.forEach((b) => {
+    if (typeof b === "string") desc.appendChild(el("p", "", b));
+    else if (b.h) desc.appendChild(el("h3", "pd__h3", b.h));
+    else if (b.ul) { const l = el("ul", "pd__list pd__list--tight"); b.ul.forEach((x) => l.appendChild(el("li", "", x))); desc.appendChild(l); }
+  });
   if (d.features && d.features.length) {
-    const ul = $("[data-pd-chips]");
-    d.features.forEach((f) => { const li = document.createElement("li"); li.textContent = f; ul.appendChild(li); });
+    const list = $("[data-pd-chips]");
+    d.features.forEach((f) => list.appendChild(el("li", "", f)));
     $("[data-pd-features]").hidden = false;
   }
+
   const agent = d.agent || { name: "Wael Abdul Malak", role: "Partner", phone: "+971566688433" };
   $("[data-pd-agent]").textContent = agent.name;
   $("[data-pd-role]").textContent = agent.role;
-  if (d.agent) { const a = $("[data-pd-agent-img]"); a.replaceWith(Object.assign(document.createElement("span"), { className: "pd__initials", textContent: agent.name.split(" ").map((w) => w[0]).join("").slice(0, 2) })); }
+  if (d.agent) { const a = $("[data-pd-agent-img]"); a.replaceWith(el("span", "pd__initials", agent.name.split(" ").map((w) => w[0]).join("").slice(0, 2))); }
   $("[data-pd-call]").href = "tel:" + agent.phone;
-  $("[data-pd-call]").setAttribute("aria-label", "Call " + agent.name);
-  $("[data-pd-wa]").setAttribute("aria-label", "WhatsApp " + agent.name);
   $("[data-pd-wa]").href = "https://wa.me/" + agent.phone.replace(/\D/g, "") + "?text=" + encodeURIComponent("Hi, I'm interested in " + name);
-  $("[data-pd-map]").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(d.loc);
-  document.querySelectorAll('.props .prop').forEach((c) => {
+  const q = encodeURIComponent(d.loc);
+  $("[data-pd-map]").href = "https://www.google.com/maps/search/?api=1&query=" + q;
+  $("[data-pd-mapframe]").src = "https://maps.google.com/maps?q=" + q + "&z=14&output=embed";
+  document.querySelectorAll(".props .prop").forEach((c) => {
     const l = c.querySelector(".prop__link");
     if (l && l.getAttribute("href") === "property.html?p=" + slug) c.remove();
   });
