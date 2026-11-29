@@ -407,3 +407,47 @@
     show(0);
   });
 })();
+
+/* Buy page: filter and sort the listed properties in place. */
+(() => {
+  const form = document.querySelector("[data-filter]");
+  const grid = document.querySelector("[data-grid]");
+  if (!form || !grid) return;
+  const cards = [...grid.querySelectorAll(".prop")];
+  const count = document.querySelector("[data-count]");
+  const empty = document.querySelector("[data-empty]");
+  const sort = document.querySelector("[data-sort]");
+  const apply = () => {
+    const d = new FormData(form);
+    const loc = String(d.get("location") || "").trim().toLowerCase();
+    const [min, max] = String(d.get("price") || "-").split("-").map((v) => (v ? Number(v) : null));
+    const beds = String(d.get("beds") || "");
+    const type = String(d.get("type") || "");
+    let shown = 0;
+    cards.forEach((c) => {
+      const price = Number(c.dataset.price);
+      const b = c.dataset.beds;
+      const ok = (!loc || c.dataset.loc.toLowerCase().includes(loc)) &&
+        (min == null || price >= min) && (max == null || price <= max) &&
+        (!type || c.dataset.type === type) &&
+        (!beds || (beds === "5" ? Number(b) >= 5 : b === beds));
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    count.textContent = shown + (shown === 1 ? " property" : " properties");
+    empty.hidden = shown > 0;
+  };
+  const order = () => {
+    const v = sort.value;
+    const sorted = [...cards].sort((a, b) =>
+      v === "high" ? b.dataset.price - a.dataset.price : v === "low" ? a.dataset.price - b.dataset.price : a.dataset.order - b.dataset.order);
+    sorted.forEach((c) => grid.appendChild(c));
+  };
+  form.addEventListener("submit", (e) => { e.preventDefault(); apply(); grid.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  form.querySelectorAll("select").forEach((s) => s.addEventListener("change", apply));
+  form.querySelector('[name="location"]').addEventListener("input", apply);
+  const rent = form.querySelector("[data-rent]");
+  if (rent) rent.addEventListener("change", () => { window.location.href = rent.dataset.rent; });
+  sort.addEventListener("change", order);
+  document.querySelector("[data-clear]").addEventListener("click", () => { form.reset(); apply(); });
+})();
