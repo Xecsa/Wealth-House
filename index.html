@@ -3,214 +3,477 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wealth House</title>
-  <meta name="description" content="Wealth House is a real estate brokerage that provides comprehensive services for buying, selling, leasing, and private development opportunities. Our approach and techniques empower our clients so they can make informed decisions towards their investment.">
-  <meta property="og:title" content="Wealth House">
-  <meta property="og:description" content="Dubai real estate brokerage for buying, selling, leasing and private development opportunities.">
-  <meta property="og:image" content="https://framerusercontent.com/assets/AglgAt6duhOk1vCkfN97JFscko.png">
+  <title>Wealth House | Homes for sale and rent in Dubai</title>
+  <meta name="description" content="Search homes for sale and rent across Dubai, then talk to one named Wealth House agent on WhatsApp, wherever you are in the world.">
+  <meta property="og:title" content="Wealth House | Homes for sale and rent in Dubai">
+  <meta property="og:description" content="Search homes across Dubai and talk to one named agent on WhatsApp.">
+  <meta property="og:image" content="https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=1024">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="https://framerusercontent.com/assets/AglgAt6duhOk1vCkfN97JFscko.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Navigation -->
+  <!-- Header -->
   <header class="nav" id="nav">
-    <a class="nav__logo" href="#top" aria-label="Wealth House home">
-      <img src="https://framerusercontent.com/images/Mh4qiHUk5dZJ0Aao3q09anZmAc.png" alt="Wealth House">
-    </a>
-    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-      <span></span><span></span>
-    </button>
-    <nav class="nav__links" id="nav-links">
-      <a href="https://wealthhouseuae.com/buy-property-dubai">Buy</a>
-      <a href="https://wealthhouseuae.com/sell-property-dubai">Sell</a>
-      <a href="https://wealthhouseuae.com/rent-property-dubai">Rent</a>
-      <a href="https://wealthhouseuae.com/mortgage">Mortgage</a>
-    </nav>
+    <div class="nav__inner">
+      <a class="nav__logo" href="#top" aria-label="Wealth House home">
+        <img src="https://framerusercontent.com/images/Mh4qiHUk5dZJ0Aao3q09anZmAc.png" alt="Wealth House">
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="Main">
+        <a href="https://wealthhouseuae.com/buy-property-dubai">Buy</a>
+        <a href="https://wealthhouseuae.com/rent-property-dubai">Rent</a>
+        <a href="https://wealthhouseuae.com/sell-property-dubai">Sell</a>
+        <a href="https://wealthhouseuae.com/mortgage">Mortgage</a>
+        <a href="https://wealthhouseuae.com/about-wealth-house-real-estate">About</a>
+        <a class="nav__menu-only" href="tel:+971566688433">Call +971 56 668 8433</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="pill pill--outline nav__call" href="tel:+971566688433" data-track="call_header">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span>Call</span>
+        </a>
+        <a class="pill pill--wa" href="https://wa.me/971566688433?text=Hello%20Wealth%20House%2C%20I%27m%20looking%20for%20a%20home%20in%20Dubai." target="_blank" rel="noopener" data-track="whatsapp_header">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp us</span>
+        </a>
+        <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main id="top">
+  <main id="main">
 
-    <!-- Hero -->
-    <section class="hero">
-      <video class="hero__video" autoplay muted loop playsinline
-             poster="https://framerusercontent.com/images/XBDMbdNWBE287XKPpmQhxlymMb8.jpeg?scale-down-to=2048">
-        <source src="https://framerusercontent.com/assets/xsu1pMOiZjvFXdgaIhopRBzsPs.mp4" type="video/mp4">
-      </video>
-      <div class="hero__shade"></div>
-      <a class="btn btn--ghost hero__cta" href="#contact">Contact Us</a>
-    </section>
+    <!-- Hero + search -->
+    <section class="hero" id="top">
+      <!-- Inset, rounded hero frame. The still photo is the first paint everywhere. The video is added
+           by script.js only on wider screens, never with reduced motion or data saver, and always with
+           a pause button. The search panel overlaps the bottom edge of the frame. -->
+      <div class="hero__frame">
+        <div class="hero__media">
+          <div class="hero__parallax" data-parallax>
+            <img class="hero__img" alt="" fetchpriority="high" decoding="async"
+                 src="https://framerusercontent.com/images/XBDMbdNWBE287XKPpmQhxlymMb8.jpeg?scale-down-to=1024"
+                 srcset="https://framerusercontent.com/images/XBDMbdNWBE287XKPpmQhxlymMb8.jpeg?scale-down-to=512 512w,
+                         https://framerusercontent.com/images/XBDMbdNWBE287XKPpmQhxlymMb8.jpeg?scale-down-to=1024 1024w,
+                         https://framerusercontent.com/images/XBDMbdNWBE287XKPpmQhxlymMb8.jpeg?scale-down-to=2048 2048w"
+                 sizes="100vw">
+            <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+                   data-src="https://framerusercontent.com/assets/xsu1pMOiZjvFXdgaIhopRBzsPs.mp4" hidden></video>
+          </div>
+          <div class="hero__shade" aria-hidden="true"></div>
+        </div>
+        <button class="hero__pause" type="button" aria-pressed="false" hidden data-hero-pause>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <span>Pause video</span>
+        </button>
 
-    <!-- Quote -->
-    <section class="quote">
-      <div class="quote__card">
-        <img src="https://framerusercontent.com/images/XBDMbdNWBE287XKPpmQhxlymMb8.jpeg?scale-down-to=2048" alt="" loading="lazy">
-        <blockquote>“to have the most simplified &amp; efficient service the market has to offer”</blockquote>
+        <div class="hero__content wrap">
+          <p class="eyebrow eyebrow--light hero__rise" style="--d:.05s">Dubai homes &middot; Buy &middot; Rent &middot; Off-plan</p>
+          <h1><span class="hero__line hero__rise" style="--d:.15s">Your home in Dubai,</span> <em class="hero__line hero__rise" style="--d:.3s">found from anywhere.</em></h1>
+          <p class="hero__sub hero__rise" style="--d:.45s">Search homes for sale and rent across Dubai, then talk to one named agent on WhatsApp, wherever you are in the world.</p>
+
+          <form class="search hero__rise" style="--d:.6s" data-search role="search" aria-label="Search homes">
+            <div class="search__tabs" role="group" aria-label="What are you looking for?">
+              <button type="button" aria-pressed="true" data-mode="buy">Buy</button>
+              <button type="button" aria-pressed="false" data-mode="rent">Rent</button>
+              <button type="button" aria-pressed="false" data-mode="offplan">Off-plan</button>
+            </div>
+            <div class="search__bar">
+              <label class="field">
+                <span class="field__label">Location</span>
+                <span class="field__row">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>
+                  <input name="location" list="communities" placeholder="Area, community or building" autocomplete="off">
+                </span>
+              </label>
+              <span class="search__div" aria-hidden="true"></span>
+              <label class="field">
+                <span class="field__label">Property type</span>
+                <span class="field__row">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>
+                  <select name="type">
+                    <option value="">Any type</option>
+                    <option>Apartment</option>
+                    <option>Villa</option>
+                    <option>Townhouse</option>
+                    <option>Penthouse</option>
+                    <option>Land</option>
+                  </select>
+                </span>
+              </label>
+              <span class="search__div" aria-hidden="true"></span>
+              <label class="field">
+                <span class="field__label">Budget</span>
+                <span class="field__row">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg>
+                  <select name="budget" data-budget></select>
+                </span>
+              </label>
+              <button class="search__btn" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>Search
+              </button>
+            </div>
+            <datalist id="communities">
+              <option value="Dubai Hills Estate"><option value="Downtown Dubai"><option value="Dubai Marina">
+              <option value="Palm Jumeirah"><option value="Palm Jebel Ali"><option value="Business Bay">
+              <option value="Jumeirah Village Circle (JVC)"><option value="Jumeirah Beach Residence (JBR)">
+              <option value="The Valley"><option value="Damac Lagoons"><option value="Damac Hills 2">
+              <option value="City Walk"><option value="Zabeel"><option value="Arabian Ranches">
+            </datalist>
+          </form>
+        </div>
+      </div>
+
+      <div class="hero__below wrap">
+        <!-- Chip links carry the same query as the search form, so they land on the same results. -->
+        <div class="chips" data-chips>
+          <span class="chips__label" data-chips-label>Quick searches:</span>
+          <a class="chip" data-track="chip_search" href="https://wealthhouseuae.com/buy-property-dubai?location=Dubai+Hills+Estate&amp;type=Villa">Villas in Dubai Hills</a>
+          <a class="chip" data-track="chip_search" href="https://wealthhouseuae.com/buy-property-dubai?location=Downtown+Dubai&amp;type=Apartment">Apartments in Downtown</a>
+          <a class="chip" data-track="chip_search" href="https://wealthhouseuae.com/rent-property-dubai?location=Business+Bay">Rent in Business Bay</a>
+          <a class="chip" data-track="chip_search" href="https://wealthhouseuae.com/rent-property-dubai?type=Villa">Villas for rent</a>
+        </div>
       </div>
     </section>
 
-    <!-- Listings carousel -->
-    <section class="listings" aria-label="Featured listings">
-      <div class="carousel" data-carousel>
-        <button class="carousel__arrow carousel__arrow--prev" aria-label="Previous listings" data-prev>
-          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
-        </button>
-        <div class="carousel__track" data-track>
-          <a class="listing" href="https://wealthhouseuae.com/property/palm-jebel-ali-frond-o">
-            <img src="https://framerusercontent.com/images/Blr6yXrmG5chCThroeBgDLx74vA.jpg?scale-down-to=1024" alt="Palm Jebel Ali Frond O" loading="lazy">
-            <div class="listing__info"><h3>Palm Jebel Ali - Frond O, Palm Jebel Ali | For Sale</h3><p class="price"><i class="aed"></i>63,296,000</p></div>
+    <!-- Trust strip -->
+    <section class="trust" aria-label="Why people choose Wealth House">
+      <ul class="trust__list wrap" data-reveal-group>
+        <!-- Only facts the page can back up. Add the RERA ORN, reply hours and video viewings once the client confirms them. -->
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></span><div><strong>Dubai real estate brokerage</strong><span>Wealth House Real Estate LLC</span></div></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg></span><div><strong>Real people, by name</strong><span><a href="https://wealthhouseuae.com/team">Meet the team</a> before you message</span></div></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-key"/></svg></span><div><strong>Prices shown in AED</strong><span>Rents shown as a yearly amount</span></div></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg></span><div><strong>Buying from abroad?</strong><span><a href="#tours">Watch property tours</a>, then WhatsApp us</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Featured homes -->
+    <section class="homes section section--mist" aria-labelledby="homes-title">
+      <div class="wrap">
+        <div class="section__head" data-reveal>
+          <div>
+            <p class="eyebrow">Handpicked homes</p>
+            <h2 id="homes-title">Homes our agents <em>recommend</em></h2>
+          </div>
+          <div class="filter__wrap">
+            <div class="filter" role="group" aria-label="Filter homes">
+              <span class="filter__thumb" aria-hidden="true"></span>
+              <button type="button" class="is-on" aria-pressed="true" data-filter="all">All</button>
+              <button type="button" aria-pressed="false" data-filter="sale">For sale</button>
+              <button type="button" aria-pressed="false" data-filter="rent">For rent</button>
+            </div>
+            <!-- Filled in by script.js after a filter change, so screen readers hear the result. -->
+            <p class="filter__count" data-filter-count role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="cards" data-cards data-reveal-group>
+          <article class="card" data-status="sale">
+            <a class="card__link" data-listing="parkway-6" href="https://wealthhouseuae.com/property/the-parkway-6-bedroom-villa" aria-label="The Parkway, 6-bedroom villa, AED 37,500,000"></a>
+            <div class="card__media">
+              <img src="https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=1024" alt="The Parkway villa interior" loading="lazy">
+              <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg>For sale</span>
+              <button class="save" type="button" aria-label="Save The Parkway" aria-pressed="false" data-save="parkway-6"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            </div>
+            <div class="card__body">
+              <p class="price">AED 37,500,000</p>
+              <ul class="facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bed"/></svg>6 + maid</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bath"/></svg>8</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ruler"/></svg>11,500 sq ft</li></ul>
+              <h3>The Parkway, 6-bedroom villa</h3>
+              <p class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Dubai Hills Estate</p>
+              <a class="card__wa" href="https://wa.me/971566688433?text=Hello%20Wealth%20House%2C%20I%27m%20interested%20in%20The%20Parkway%2C%206-bedroom%20villa%20%28AED%2037%2C500%2C000%29.%20Is%20it%20still%20available%3F%20https%3A%2F%2Fwealthhouseuae.com%2Fproperty%2Fthe-parkway-6-bedroom-villa" target="_blank" rel="noopener" data-track="whatsapp_listing" data-listing="parkway-6"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Ask about this home<span class="sr-only">: The Parkway, 6-bedroom villa</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-status="sale">
+            <a class="card__link" data-listing="farm-gardens-1" href="https://wealthhouseuae.com/property/farm-gardens-1-4-bedroom-villa" aria-label="Farm Gardens, 4-bedroom villa, AED 8,000,000"></a>
+            <div class="card__media">
+              <img src="https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=1024" alt="Farm Gardens villa exterior" loading="lazy">
+              <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg>For sale</span>
+              <button class="save" type="button" aria-label="Save Farm Gardens villa" aria-pressed="false" data-save="farm-gardens-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            </div>
+            <div class="card__body">
+              <p class="price">AED 8,000,000</p>
+              <ul class="facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bed"/></svg>4</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bath"/></svg>6</li></ul>
+              <h3>Farm Gardens, 4-bedroom villa</h3>
+              <p class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Farm Gardens, The Valley</p>
+              <a class="card__wa" href="https://wa.me/971566688433?text=Hello%20Wealth%20House%2C%20I%27m%20interested%20in%20Farm%20Gardens%2C%204-bedroom%20villa%20%28AED%208%2C000%2C000%29.%20Is%20it%20still%20available%3F%20https%3A%2F%2Fwealthhouseuae.com%2Fproperty%2Ffarm-gardens-1-4-bedroom-villa" target="_blank" rel="noopener" data-track="whatsapp_listing" data-listing="farm-gardens-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Ask about this home<span class="sr-only">: Farm Gardens, 4-bedroom villa</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-status="sale">
+            <a class="card__link" data-listing="pja-frond-o" href="https://wealthhouseuae.com/property/palm-jebel-ali-frond-o" aria-label="Palm Jebel Ali Frond O plot, AED 63,296,000"></a>
+            <div class="card__media">
+              <img src="https://framerusercontent.com/images/Blr6yXrmG5chCThroeBgDLx74vA.jpg?scale-down-to=1024" alt="Palm Jebel Ali at sunset" loading="lazy">
+              <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg>For sale</span>
+              <button class="save" type="button" aria-label="Save Palm Jebel Ali Frond O" aria-pressed="false" data-save="pja-frond-o"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            </div>
+            <div class="card__body">
+              <p class="price">AED 63,296,000</p>
+              <ul class="facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ruler"/></svg>Land plot</li></ul>
+              <h3>Palm Jebel Ali, Frond O</h3>
+              <p class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Palm Jebel Ali</p>
+              <a class="card__wa" href="https://wa.me/971566688433?text=Hello%20Wealth%20House%2C%20I%27m%20interested%20in%20Palm%20Jebel%20Ali%2C%20Frond%20O%20%28AED%2063%2C296%2C000%29.%20Is%20it%20still%20available%3F%20https%3A%2F%2Fwealthhouseuae.com%2Fproperty%2Fpalm-jebel-ali-frond-o" target="_blank" rel="noopener" data-track="whatsapp_listing" data-listing="pja-frond-o"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Ask about this home<span class="sr-only">: Palm Jebel Ali, Frond O</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-status="rent">
+            <a class="card__link" data-listing="parkway-vistas-7" href="https://wealthhouseuae.com/property/parkway-vistas-7-bedroom-villa" aria-label="Parkway Vistas, 7-bedroom villa, AED 1,999,000 a year"></a>
+            <div class="card__media">
+              <img src="https://framerusercontent.com/images/2wYoy5agG8mzZGvAFrnmH6hTXo.webp" alt="Parkway Vistas villa and garden" loading="lazy">
+              <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>For rent</span>
+              <button class="save" type="button" aria-label="Save Parkway Vistas" aria-pressed="false" data-save="parkway-vistas-7"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            </div>
+            <div class="card__body">
+              <p class="price">AED 1,999,000 <small>/ year</small></p>
+              <ul class="facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bed"/></svg>7 + maid</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bath"/></svg>7</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ruler"/></svg>12,899 sq ft</li></ul>
+              <h3>Parkway Vistas, 7-bedroom villa</h3>
+              <p class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Dubai Hills Estate</p>
+              <a class="card__wa" href="https://wa.me/971566688433?text=Hello%20Wealth%20House%2C%20I%27m%20interested%20in%20Parkway%20Vistas%2C%207-bedroom%20villa%20%28AED%201%2C999%2C000%20%20a%20year%29.%20Is%20it%20still%20available%3F%20https%3A%2F%2Fwealthhouseuae.com%2Fproperty%2Fparkway-vistas-7-bedroom-villa" target="_blank" rel="noopener" data-track="whatsapp_listing" data-listing="parkway-vistas-7"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Ask about this home<span class="sr-only">: Parkway Vistas, 7-bedroom villa</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-status="rent">
+            <a class="card__link" data-listing="farm-gardens-rent" href="https://wealthhouseuae.com/property/farm-gardens-4-bedroom-villa" aria-label="Farm Gardens, 4-bedroom villa, AED 435,000 a year"></a>
+            <div class="card__media">
+              <img src="https://framerusercontent.com/images/b9iYpWBmyXb6vMsBlPp5cIllso.png?scale-down-to=1024" alt="Farm Gardens villa for rent" loading="lazy">
+              <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>For rent</span>
+              <button class="save" type="button" aria-label="Save Farm Gardens villa for rent" aria-pressed="false" data-save="farm-gardens-rent"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            </div>
+            <div class="card__body">
+              <p class="price">AED 435,000 <small>/ year</small></p>
+              <ul class="facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bed"/></svg>4</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bath"/></svg>7</li></ul>
+              <h3>Farm Gardens, 4-bedroom villa</h3>
+              <p class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Farm Gardens, The Valley</p>
+              <a class="card__wa" href="https://wa.me/971566688433?text=Hello%20Wealth%20House%2C%20I%27m%20interested%20in%20Farm%20Gardens%2C%204-bedroom%20villa%20%28AED%20435%2C000%20%20a%20year%29.%20Is%20it%20still%20available%3F%20https%3A%2F%2Fwealthhouseuae.com%2Fproperty%2Ffarm-gardens-4-bedroom-villa" target="_blank" rel="noopener" data-track="whatsapp_listing" data-listing="farm-gardens-rent"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Ask about this home<span class="sr-only">: Farm Gardens, 4-bedroom villa</span></a>
+            </div>
+          </article>
+
+          <article class="card" data-status="rent">
+            <a class="card__link" data-listing="address-fv2" href="https://wealthhouseuae.com/property/address-residence-fountain-views-2" aria-label="Address Residence Fountain Views 2, 2-bedroom apartment, AED 239,999 a year"></a>
+            <div class="card__media">
+              <img src="https://framerusercontent.com/images/1sbEvkGQjnhCq6HujnntW5cDyKo.jpg?scale-down-to=1024" alt="Address Residence Fountain Views living room" loading="lazy">
+              <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>For rent</span>
+              <button class="save" type="button" aria-label="Save Address Residence Fountain Views 2" aria-pressed="false" data-save="address-fv2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            </div>
+            <div class="card__body">
+              <p class="price">AED 239,999 <small>/ year</small></p>
+              <ul class="facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bed"/></svg>2</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bath"/></svg>3</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ruler"/></svg>1,452 sq ft</li></ul>
+              <h3>Address Fountain Views 2, 2-bedroom</h3>
+              <p class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Downtown Dubai</p>
+              <a class="card__wa" href="https://wa.me/971566688433?text=Hello%20Wealth%20House%2C%20I%27m%20interested%20in%20Address%20Fountain%20Views%202%2C%202-bedroom%20%28AED%20239%2C999%20%20a%20year%29.%20Is%20it%20still%20available%3F%20https%3A%2F%2Fwealthhouseuae.com%2Fproperty%2Faddress-residence-fountain-views-2" target="_blank" rel="noopener" data-track="whatsapp_listing" data-listing="address-fv2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Ask about this home<span class="sr-only">: Address Fountain Views 2, 2-bedroom</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="section__more" data-reveal>
+          <a class="link-arrow" href="https://wealthhouseuae.com/buy-property-dubai">All homes for sale<svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="link-arrow" href="https://wealthhouseuae.com/rent-property-dubai">All homes for rent<svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Areas -->
+    <section class="areas section" aria-labelledby="areas-title">
+      <div class="wrap">
+        <div class="section__head section__head--split" data-reveal>
+          <p class="eyebrow">Explore Dubai</p>
+          <div>
+            <h2 id="areas-title">Find the right <em>community</em></h2>
+            <p class="lead">Start with four of Dubai&rsquo;s best-known communities, then ask an agent about schools, commute times and prices there.</p>
+          </div>
+        </div>
+        <div class="areas__grid" data-reveal-group>
+          <a class="area" data-track="area_open" href="https://wealthhouseuae.com/buy-property-dubai?location=Dubai+Hills+Estate">
+            <img src="https://images.unsplash.com/photo-1721222203704-da4b946207a5?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy">
+            <span class="area__text"><strong>Dubai Hills Estate</strong><span>Family villas, parks and golf</span><span class="area__cta">Homes for sale here</span></span>
           </a>
-          <a class="listing" href="https://wealthhouseuae.com/property/the-parkway-6-bedroom-villa">
-            <img src="https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=1024" alt="The Parkway 6 bedroom villa" loading="lazy">
-            <div class="listing__info"><h3>The Parkway | 6 Bedroom Villa | For Sale</h3><p class="price"><i class="aed"></i>37,500,000</p></div>
+          <a class="area" data-track="area_open" href="https://wealthhouseuae.com/buy-property-dubai?location=Downtown+Dubai">
+            <img src="https://images.unsplash.com/photo-1609141661092-5a6aeec91816?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy">
+            <span class="area__text"><strong>Downtown Dubai</strong><span>Burj views and city living</span><span class="area__cta">Homes for sale here</span></span>
           </a>
-          <a class="listing" href="https://wealthhouseuae.com/property/address-residence-fountain-views-2">
-            <img src="https://framerusercontent.com/images/1sbEvkGQjnhCq6HujnntW5cDyKo.jpg?scale-down-to=1024" alt="The Address Residence Fountain Views 2" loading="lazy">
-            <div class="listing__info"><h3>The Address Residence Fountain Views 2 | For Rent</h3><p class="price"><i class="aed"></i>239,999</p></div>
+          <a class="area" data-track="area_open" href="https://wealthhouseuae.com/buy-property-dubai?location=Dubai+Marina">
+            <img src="https://images.unsplash.com/photo-1626227187853-6e334338e437?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy">
+            <span class="area__text"><strong>Dubai Marina</strong><span>Waterfront towers and the beach</span><span class="area__cta">Homes for sale here</span></span>
           </a>
-          <a class="listing" href="https://wealthhouseuae.com/property/farm-gardens-1-4-bedroom-villa">
-            <img src="https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=1024" alt="Farm Gardens 4 bedroom villa" loading="lazy">
-            <div class="listing__info"><h3>Farm Gardens | 4 Bedroom Villa | For Sale</h3><p class="price"><i class="aed"></i>8,000,000</p></div>
-          </a>
-          <a class="listing" href="https://wealthhouseuae.com/property/grand-polo-club-and-resort">
-            <img src="https://framerusercontent.com/images/t2dfxEqENn11pZDlPKEN4F6NU4.png?scale-down-to=1024" alt="Grand Polo Club and Resort" loading="lazy">
-            <div class="listing__info"><h3>Grand Polo Club and Resort | For Sale</h3><p class="price"><i class="aed"></i>5,399,999</p></div>
-          </a>
-          <a class="listing" href="https://wealthhouseuae.com/property/the-address-residence-fountain-views-1">
-            <img src="https://framerusercontent.com/images/i6GJ0r94I6vxcuKjOwalEHDWyI.png?scale-down-to=1024" alt="The Address Residence Fountain Views 1" loading="lazy">
-            <div class="listing__info"><h3>The Address Residence Fountain Views 1 | For Sale</h3><p class="price"><i class="aed"></i>6,750,000</p></div>
-          </a>
-          <a class="listing" href="https://wealthhouseuae.com/property/eden-4-bedroom-villa">
-            <img src="https://framerusercontent.com/images/9BIgdbcLQc8aq9txzWL6bYJqYjk.png?scale-down-to=1024" alt="Eden 4 bedroom villa" loading="lazy">
-            <div class="listing__info"><h3>Eden | For Sale</h3><p class="price"><i class="aed"></i>3,499,000</p></div>
-          </a>
-          <a class="listing" href="https://wealthhouseuae.com/property/the-address-residence-fountain-views-1-1-bedroom-apartment">
-            <img src="https://framerusercontent.com/images/5QKqa8hSmUa9MSlTZi3DHxHlY.png?scale-down-to=1024" alt="The Address Residence Fountain Views 1, 1 bedroom apartment" loading="lazy">
-            <div class="listing__info"><h3>The Address Residence Fountain Views 1 | For Sale</h3><p class="price"><i class="aed"></i>3,700,000</p></div>
+          <a class="area" data-track="area_open" href="https://wealthhouseuae.com/buy-property-dubai?location=Palm+Jumeirah">
+            <img src="https://images.unsplash.com/photo-1732645023408-6e99df42f09e?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy">
+            <span class="area__text"><strong>Palm Jumeirah</strong><span>Beachfront villas and apartments</span><span class="area__cta">Homes for sale here</span></span>
           </a>
         </div>
-        <button class="carousel__arrow carousel__arrow--next" aria-label="Next listings" data-next>
-          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
+      </div>
+    </section>
+
+    <!-- Why Wealth House: rounded dark feature panel. The mission statement lights up word by word as it scrolls into view. -->
+    <section class="why section" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="why__panel">
+          <div class="why__top">
+            <div class="why__label" data-reveal>
+              <p class="eyebrow eyebrow--light">Why Wealth House</p>
+              <p class="why__caption">Our mission</p>
+            </div>
+            <div class="why__mission">
+              <h2 id="why-title" data-words>&ldquo;To have the most simplified and efficient service the market has to offer.&rdquo;</h2>
+              <a class="pill pill--light" href="https://wealthhouseuae.com/team" data-reveal>Meet the team<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+          <ul class="why__list" data-reveal-group>
+            <!-- Service promises (one agent to handover, reply times, video viewings) go here only once the client confirms them. -->
+          <li><span class="ico ico--dark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg></span><div><h3>Know who you&rsquo;re talking to</h3><p>See the agents behind Wealth House on the team page before you send a message.</p></div></li>
+          <li><span class="ico ico--dark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><div><h3>Clients name their agents</h3><p>Our reviews mention the people who helped by name. Read them below.</p></div></li>
+          <li><span class="ico ico--dark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-video"/></svg></span><div><h3>See inside from anywhere</h3><p>Watch property tours on video, then ask your questions on WhatsApp or by phone.</p></div></li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- Reviews -->
-    <section class="reviews" aria-label="Client reviews">
-      <div class="carousel carousel--reviews" data-carousel>
-        <button class="carousel__arrow carousel__arrow--dark carousel__arrow--prev" aria-label="Previous reviews" data-prev>
-          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
-        </button>
-        <div class="carousel__track" data-track>
-          <article class="review"><p>very nice and warm service</p><footer><img src="https://framerusercontent.com/images/D1U7vMVobRofX67IU3rwhExesAY.png" alt=""><div><strong>Arianne Kate Rayala</strong><span class="stars">★★★★★</span></div></footer></article>
-          <article class="review"><p>A professional team at “Wealth House Real Estate LLC” with clear communication, and genuine support. Highly recommended for anyone looking for reliable real estate guidance in Dubai. 👏🏙️</p><footer><img src="https://framerusercontent.com/images/unCjWcfHHv6Z98CNBg9cDH2g4yc.png" alt=""><div><strong>Ramiz Mahmoud</strong><span class="stars">★★★★★</span></div></footer></article>
-          <article class="review"><p>It was fantastic to work with Samer - professional, responsive, and made the whole process easy. I am very happy with my new place! Highly recommend.</p><footer><img src="https://framerusercontent.com/images/efGFZ81hoKA8uK3oD09Nws0A.png" alt=""><div><strong>Bvlgari25</strong><span class="stars">★★★★★</span></div></footer></article>
-          <article class="review"><p>I had a great experience working with Wael. Professional, knowledgeable, and always responsive throughout the entire process. He made everything smooth and stress-free and was always available to answer questions and guide me.</p><footer><img src="https://framerusercontent.com/images/DQOMCxqDjqUcQPmnpP5wlaO4eY.png" alt=""><div><strong>hiba hammoud</strong><span class="stars">★★★★★</span></div></footer></article>
-          <article class="review"><p>Excellent and good customer service</p><footer><img src="https://framerusercontent.com/images/RcXK6l53bfTChpjrfvVInonxxFM.png" alt=""><div><strong>musa faisal</strong><span class="stars">★★★★★</span></div></footer></article>
-          <article class="review"><p>Agents were accomodating on all our inquiries. Explained everything well and so friendly.</p><footer><img src="https://framerusercontent.com/images/LgiJYVQV0KvY0cnqRVii9y2wPc.png" alt=""><div><strong>Mai Jao</strong><span class="stars">★★★★★</span></div></footer></article>
-          <article class="review"><p>Outstanding experience! Extremely professional, dedicated, and always available to help. Their expertise, attention to detail, and commitment made the entire process effortless and stress-free. Truly went above and beyond I couldn’t recommend them more highly!</p><footer><img src="https://framerusercontent.com/images/2s0TAPrIKmnGlOTwi2vPo4E5qBA.png" alt=""><div><strong>ARQ TAILOR’S</strong><span class="stars">★★★★★</span></div></footer></article>
-          <article class="review"><p>Excellent service from Wealthhouse Real Estate. The agents are professional, friendly, and very knowledgeable about the market. They were always available to answer questions and made the whole process easy and efficient. Highly recommended!</p><footer><img src="https://framerusercontent.com/images/8mAaWGW1t0VVznsv0f7rXVatw.png" alt=""><div><strong>Fathima Agum</strong><span class="stars">★★★★★</span></div></footer></article>
-          <article class="review"><p>I had a great experience working with Wael. Professional, knowledgeable, and always responsive throughout the entire process. He made everything smooth and stress-free and was always available to answer questions and guide me.</p><footer><img src="https://framerusercontent.com/images/8YTAyaLxx1ZTNVPs9KVushpopL4.png" alt=""><div><strong>Digvijay Singh Gour</strong><span class="stars">★★★★★</span></div></footer></article>
-          <article class="review"><p>We had a great experience with Mustafa and his wife Muniba! We basically had an emergency and needed to move in within 2 days. Both were beyond supportive and we even had the keys within 24 hours.🚀 Thank you for your help!</p><footer><img src="https://framerusercontent.com/images/UvRWqvtcESsGh1s4o9DNudfFZDk.png" alt=""><div><strong>Nora Heil</strong><span class="stars">★★★★★</span></div></footer></article>
+    <section class="reviews section" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <div class="section__head" data-reveal>
+          <div>
+            <p class="eyebrow">Client reviews</p>
+            <h2 id="reviews-title">In our clients&rsquo; <em>words</em></h2>
+          </div>
+          <div class="arrows">
+            <button class="round" type="button" aria-label="Previous reviews" data-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="round" type="button" aria-label="Next reviews" data-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
         </div>
-        <button class="carousel__arrow carousel__arrow--dark carousel__arrow--next" aria-label="Next reviews" data-next>
-          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-    </section>
-
-    <!-- Featured property slider -->
-    <section class="featured" aria-label="Featured property" data-featured>
-      <a class="featured__slide is-active" href="https://wealthhouseuae.com/property/parkway-vistas-7-bedroom-villa">
-        <img src="https://framerusercontent.com/images/2wYoy5agG8mzZGvAFrnmH6hTXo.webp" alt="Parkway Vistas 7 bedroom villa">
-        <div class="featured__info"><h2>Parkway Vistas | 7 Bedroom Villa</h2><p>Rent <span class="price"><i class="aed"></i>1,999,000</span></p></div>
-      </a>
-      <a class="featured__slide" href="https://wealthhouseuae.com/property/farm-gardens-ii-4-bedroom-villa">
-        <img src="https://framerusercontent.com/images/b8QOyUMj0Zwa662S1yKNQZ0jlYY.jpeg" alt="Farm Gardens II 4 bedroom villa" loading="lazy">
-        <div class="featured__info"><h2>Farm Gardens II | 4 Bedroom Villa</h2><p>Sale <span class="price"><i class="aed"></i>8,400,000</span></p></div>
-      </a>
-      <a class="featured__slide" href="https://wealthhouseuae.com/property/farm-gardens-4-bedroom-villa">
-        <img src="https://framerusercontent.com/images/b9iYpWBmyXb6vMsBlPp5cIllso.png" alt="Farm Gardens 4 bedroom villa" loading="lazy">
-        <div class="featured__info"><h2>Farm Gardens | 4 Bedroom Villa | For Rent</h2><p>Rent <span class="price"><i class="aed"></i>435,000</span></p></div>
-      </a>
-      <div class="featured__controls">
-        <button class="round-btn round-btn--muted" aria-label="Previous property" data-fprev><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <button class="round-btn" aria-label="Next property" data-fnext><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div class="reviews__track" data-reveal tabindex="0" role="region" aria-label="Client reviews, scroll sideways">
+          <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>&ldquo;I had a great experience working with Wael. Professional, knowledgeable, and always responsive throughout the entire process. He made everything smooth and stress-free.&rdquo;</blockquote><figcaption>hiba hammoud</figcaption></figure>
+          <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>&ldquo;A professional team at Wealth House Real Estate LLC with clear communication, and genuine support. Highly recommended for anyone looking for reliable real estate guidance in Dubai.&rdquo;</blockquote><figcaption>Ramiz Mahmoud</figcaption></figure>
+          <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>&ldquo;We had a great experience with Mustafa and his wife Muniba! We basically had an emergency and needed to move in within 2 days. We even had the keys within 24 hours.&rdquo;</blockquote><figcaption>Nora Heil</figcaption></figure>
+          <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>&ldquo;It was fantastic to work with Samer: professional, responsive, and made the whole process easy. I am very happy with my new place! Highly recommend.&rdquo;</blockquote><figcaption>Bvlgari25</figcaption></figure>
+          <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>&ldquo;Excellent service from Wealthhouse Real Estate. The agents are professional, friendly, and very knowledgeable about the market. They made the whole process easy and efficient.&rdquo;</blockquote><figcaption>Fathima Agum</figcaption></figure>
+          <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>&ldquo;Agents were accommodating on all our inquiries. Explained everything well and so friendly.&rdquo;</blockquote><figcaption>Mai Jao</figcaption></figure>
+        </div>
       </div>
     </section>
 
     <!-- Videos -->
-    <section class="videos" aria-label="Videos">
-      <button class="video" data-yt="um_NZnVC9qY" aria-label="Play video">
-        <img src="https://i.ytimg.com/vi/um_NZnVC9qY/hqdefault.jpg" alt="" loading="lazy">
-        <span class="video__play"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.3 34 .3 34 .3s-21.3 0-26.6 1.4c-2.9.8-5.1 3.1-5.9 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.6-1.4c2.9-.8 5.1-3.1 5.9-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#212121" fill-opacity=".8"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span>
-      </button>
-      <button class="video" data-yt="HlKmFy10Io0" aria-label="Play video">
-        <img src="https://i.ytimg.com/vi/HlKmFy10Io0/hqdefault.jpg" alt="" loading="lazy">
-        <span class="video__play"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.3 34 .3 34 .3s-21.3 0-26.6 1.4c-2.9.8-5.1 3.1-5.9 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.6-1.4c2.9-.8 5.1-3.1 5.9-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#212121" fill-opacity=".8"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span>
-      </button>
+    <section class="videos section section--mist" id="tours" aria-labelledby="videos-title">
+      <div class="wrap">
+        <div class="section__head section__head--split" data-reveal>
+          <p class="eyebrow">Property tours</p>
+          <h2 id="videos-title">See inside <em>before you fly in</em></h2>
+        </div>
+        <div class="videos__grid" data-reveal-group>
+          <button class="video" type="button" data-yt="um_NZnVC9qY" aria-label="Play property tour 1 (YouTube)">
+            <img src="https://i.ytimg.com/vi/um_NZnVC9qY/hqdefault.jpg" alt="" loading="lazy">
+            <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+          <button class="video" type="button" data-yt="HlKmFy10Io0" aria-label="Play property tour 2 (YouTube)">
+            <img src="https://i.ytimg.com/vi/HlKmFy10Io0/hqdefault.jpg" alt="" loading="lazy">
+            <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- Contact -->
-    <section class="contact" id="contact">
-      <form class="contact__form" data-contact>
-        <input type="text" name="name" placeholder="Full Name" required>
-        <input type="email" name="email" placeholder="Email Address" required>
-        <input type="tel" name="phone" placeholder="Phone Number">
-        <textarea name="comments" placeholder="Comments" rows="4"></textarea>
-        <button class="btn btn--navy" type="submit">Submit</button>
-        <p class="contact__note" data-note hidden>Thanks! Your email app should open with your message.</p>
-      </form>
-      <div class="socials">
-        <span class="social" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h2V5h-2.5C11 5 10 6.6 10 8.7V10H8v3h2v6h3v-6h2.4l.4-3H13V9c0-.6.4-1 1-1z"/></svg></span>
-        <a class="social" href="https://www.instagram.com/wealthhouseuae/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.2" cy="7.8" r="1"/></svg></a>
-        <span class="social" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.5 9.5h2.7V18H6.5zM7.9 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11 9.5h2.6v1.2c.4-.7 1.3-1.4 2.7-1.4 2.8 0 3.3 1.8 3.3 4.2V18h-2.7v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18H11z"/></svg></span>
-        <a class="social" href="https://www.youtube.com/@WealthHouseUAE" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M20.6 8.2c-.2-.8-.8-1.4-1.6-1.6C17.6 6.2 12 6.2 12 6.2s-5.6 0-7 .4c-.8.2-1.4.8-1.6 1.6C3 9.6 3 12 3 12s0 2.4.4 3.8c.2.8.8 1.4 1.6 1.6 1.4.4 7 .4 7 .4s5.6 0 7-.4c.8-.2 1.4-.8 1.6-1.6.4-1.4.4-3.8.4-3.8s0-2.4-.4-3.8zM10.2 14.6V9.4l4.6 2.6z"/></svg></a>
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact__card" data-reveal>
+          <div class="contact__text">
+            <p class="eyebrow eyebrow--light">Ready when you are</p>
+            <h2 id="contact-title">Talk to an <em>agent</em></h2>
+            <p class="lead">Tell us what you&rsquo;re looking for and a Wealth House agent will reply on WhatsApp. Prefer to talk? Call us.</p>
+            <!-- Add office hours in Dubai time here once the client confirms them. -->
+            <div class="contact__actions">
+              <a class="pill pill--wa pill--lg" href="https://wa.me/971566688433?text=Hello%20Wealth%20House%2C%20I%27m%20looking%20for%20a%20home%20in%20Dubai." target="_blank" rel="noopener" data-track="whatsapp_contact"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a>
+              <a class="pill pill--outline pill--lg" href="tel:+971566688433" data-track="call_contact"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>+971 56 668 8433</a>
+            </div>
+          </div>
+          <form class="contact__form" data-contact>
+            <p class="contact__formtitle">Or leave your details</p>
+            <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+            <label><span>Phone, if you&rsquo;d like a call back <span class="opt">(optional, with country code)</span></span><input type="tel" name="phone" autocomplete="tel" inputmode="tel"></label>
+            <label>What are you looking for?
+              <select name="need">
+                <option>To buy a home</option>
+                <option>To rent a home</option>
+                <option>Off-plan investment</option>
+                <option>To sell or let my property</option>
+              </select>
+            </label>
+            <label><span>Anything else? <span class="opt">(optional)</span></span><textarea name="comments" rows="3"></textarea></label>
+            <button class="pill pill--wa pill--lg" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</button>
+            <p class="contact__note">Opens WhatsApp with your message filled in. Nothing is sent until you press send there. <a href="https://wealthhouseuae.com/https/wealthhouse.ae/privacy-policy">Privacy policy</a></p>
+            <div class="contact__status" data-contact-status role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
   <footer class="footer">
-    <div class="footer__top">
-      <div class="footer__brand">
-        <img src="https://framerusercontent.com/images/GA5tt3755DEPGouJVZAFL4fqS2U.png" alt="Wealth House">
-        <p>Dubai, United Arab Emirates</p>
-        <ul class="footer__contact">
-          <li><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><a href="mailto:info@wealthhouseuae.com">info@wealthhouseuae.com</a></li>
-          <li><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><a href="tel:+971566688433">+971 56 668 8433</a></li>
-        </ul>
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="https://framerusercontent.com/images/GA5tt3755DEPGouJVZAFL4fqS2U.png" alt="Wealth House">
+          <p>Dubai, United Arab Emirates</p>
+          <!-- Add the office address, RERA ORN and opening hours in Dubai time once the client confirms them. -->
+          <p>info@wealthhouseuae.com</p>
+          <p><a href="tel:+971566688433">+971 56 668 8433</a></p>
+        </div>
+        <div class="footer__col">
+          <h3>Explore</h3>
+          <a href="https://wealthhouseuae.com/buy-property-dubai">Buy</a>
+          <a href="https://wealthhouseuae.com/rent-property-dubai">Rent</a>
+          <a href="https://wealthhouseuae.com/sell-property-dubai">Sell</a>
+          <a href="https://wealthhouseuae.com/mortgage">Mortgage</a>
+        </div>
+        <div class="footer__col">
+          <h3>Company</h3>
+          <a href="https://wealthhouseuae.com/about-wealth-house-real-estate">About us</a>
+          <a href="https://wealthhouseuae.com/team">The team</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer__col">
+          <h3>Legal</h3>
+          <a href="https://wealthhouseuae.com/https/wealthhouse.ae/privacy-policy">Privacy policy</a>
+        </div>
       </div>
-      <div class="footer__cols">
-        <ul>
-          <li><a href="https://wealthhouseuae.com/buy-property-dubai">Buy</a></li>
-          <li><a href="https://wealthhouseuae.com/sell-property-dubai">Sell</a></li>
-          <li><a href="https://wealthhouseuae.com/rent-property-dubai">Rent</a></li>
-          <li><a href="https://wealthhouseuae.com/mortgage">Mortgage</a></li>
-        </ul>
-        <ul>
-          <li><a href="https://wealthhouseuae.com/about-wealth-house-real-estate">Mission</a></li>
-          <li><a href="#contact">Contact Us</a></li>
-        </ul>
-        <ul>
-          <li><a href="https://wealthhouseuae.com/">Terms &amp; Conditions</a></li>
-          <li><a href="https://wealthhouseuae.com/https/wealthhouse.ae/privacy-policy">Privacy Policy</a></li>
-        </ul>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Wealth House Real Estate LLC. All rights reserved.</p>
+        <div class="footer__social">
+          <a href="https://www.instagram.com/wealthhouseuae/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.8" cy="7.2" r="1"/></svg></a>
+          <a href="https://www.youtube.com/@WealthHouseUAE" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 8.2c-.2-.8-.8-1.4-1.6-1.6C17.6 6.2 12 6.2 12 6.2s-5.6 0-7 .4c-.8.2-1.4.8-1.6 1.6C3 9.6 3 12 3 12s0 2.4.4 3.8c.2.8.8 1.4 1.6 1.6 1.4.4 7 .4 7 .4s5.6 0 7-.4c.8-.2 1.4-.8 1.6-1.6.4-1.4.4-3.8.4-3.8s0-2.4-.4-3.8zM10.2 14.6V9.4l4.6 2.6z"/></svg></a>
+        </div>
       </div>
     </div>
   </footer>
-  <div class="copyright">
-    <p>© Copyright - All Rights Reserved 2026 - WEALTH HOUSE REAL ESTATE LLC</p>
-    <div class="copyright__icons">
-      <span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 8h2V5h-2.5C11 5 10 6.6 10 8.7V10H8v3h2v6h3v-6h2.4l.4-3H13V9c0-.6.4-1 1-1z"/></svg></span>
-      <a class="mini" href="https://www.instagram.com/wealthhouseuae/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-      <span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 9.5h2.7V18H6.5zM7.9 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11 9.5h2.6v1.2c.4-.7 1.3-1.4 2.7-1.4 2.8 0 3.3 1.8 3.3 4.2V18h-2.7v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18H11z"/></svg></span>
-      <a class="mini" href="https://www.youtube.com/@WealthHouseUAE" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M20.6 8.2c-.2-.8-.8-1.4-1.6-1.6C17.6 6.2 12 6.2 12 6.2s-5.6 0-7 .4c-.8.2-1.4.8-1.6 1.6C3 9.6 3 12 3 12s0 2.4.4 3.8c.2.8.8 1.4 1.6 1.6 1.4.4 7 .4 7 .4s5.6 0 7-.4c.8-.2 1.4-.8 1.6-1.6.4-1.4.4-3.8.4-3.8s0-2.4-.4-3.8zM10.2 14.6V9.4l4.6 2.6z"/></svg></a>
-    </div>
-  </div>
+
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 12l8-8m-3 3 2 2m-4 0 1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 20c1.5-3.5 4.4-5 8-5s6.5 1.5 8 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V7m0 7h18v4m0-4v-2.5A2.5 2.5 0 0 0 18.5 9H11v5M7 11.5a1.5 1.5 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bath" viewBox="0 0 24 24"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M8 19l-1 2m10-2 1 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21zM7 12.5l2 2M10 9.5l2 2M13 6.5l2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2.8l2.3 1.7 2.9-.1.9 2.7 2.4 1.7-.9 2.7.9 2.7-2.4 1.7-.9 2.7-2.9-.1L12 21.2l-2.3-1.7-2.9.1-.9-2.7-2.4-1.7.9-2.7-.9-2.7 2.4-1.7.9-2.7 2.9.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 10.5 5.5-3v9l-5.5-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
 
   <script src="script.js"></script>
 </body>
