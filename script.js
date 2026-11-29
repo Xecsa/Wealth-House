@@ -224,8 +224,9 @@
       if (!contact.reportValidity()) return;
       const d = new FormData(contact);
       const body = "Name: " + d.get("name") + "\nEmail: " + d.get("email") + "\nPhone: " + d.get("phone") + "\n\n" + d.get("comments");
-      track("lead_email", { page: "home" });
-      window.location.href = "mailto:info@wealthhouseuae.com?subject=" + encodeURIComponent("Website enquiry - " + d.get("name")) + "&body=" + encodeURIComponent(body);
+      const subject = contact.dataset.subject || "Website enquiry";
+      track("lead_email", { page: document.body.className || "home" });
+      window.location.href = "mailto:info@wealthhouseuae.com?subject=" + encodeURIComponent(subject + " - " + d.get("name")) + "&body=" + encodeURIComponent(body);
       const note = contact.querySelector("[data-note]");
       if (note) note.hidden = false;
     });
