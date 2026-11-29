@@ -1071,3 +1071,20 @@ a.footer__social:hover { background: var(--accent); color: var(--navy); }
   .prop__btn svg { width: 20px; height: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .prop, .prop__media img, .prop__btn { transition: none; animation: none; } }
+
+/* Compact banner for Sell, Mortgage and Mission, matching the Buy banner height */
+.page-hero--compact { height: 440px; min-height: 0; max-height: none; }
+.sell { background: var(--white); }
+.sell .contact__body { padding-bottom: 72px; }
+.sell + .props { padding-top: 24px; }
+.prop__stats li > span { display: inline-flex; align-items: center; gap: 4px; }
+.about__cta { margin: 40px 0 0; text-align: center; }
+.about__btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 32px; border-radius: 999px;
+  background: var(--navy); color: var(--white); font-weight: 600; text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 24px rgba(20, 28, 51, .18);
+  transition: background .25s, transform .25s;
+}
+.about__btn:hover { background: var(--zodiac); transform: translateY(-1px); }
+.about__btn:focus-visible { outline: 2px solid var(--zodiac); outline-offset: 3px; }
+@media (max-width: 960px) { .page-hero--compact { height: 340px; } }
