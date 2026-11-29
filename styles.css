@@ -184,7 +184,6 @@ h2 em {
   .nav__links .nav__cta:hover { background: linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .12)); }
 }
 .nav__links .nav__cta::after { display: none; }
-.nav__cta svg { width: 16px; height: 16px; flex: none; }
 .nav__links .nav__cta:hover { transform: translateY(-1px); }
 .nav__toggle {
   display: none; position: relative; width: 44px; height: 44px; margin-right: -10px;
