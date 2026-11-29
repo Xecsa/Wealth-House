@@ -64,16 +64,10 @@
     const y = window.scrollY;
     const pastHero = y > Math.max(80, (hero ? hero.offsetHeight : 400) - 120);
     nav.classList.toggle("is-solid", y > 24);
-    if (!nav.classList.contains("is-open")) {
-      nav.classList.toggle("is-hidden", pastHero && y > lastY + 4);
-      if (y < lastY - 4) nav.classList.remove("is-hidden");
-    }
     lastY = y;
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-  // Keyboard users must never tab into a header that is slid out of view.
-  nav.addEventListener("focusin", () => nav.classList.remove("is-hidden"));
 
   const setMenu = (open) => {
     nav.classList.toggle("is-open", open);
@@ -222,41 +216,18 @@
     }, { once: true });
   });
 
-  // ---------- Contact: hand off to WhatsApp, never the email app ----------
+  // ---------- Contact: the original form opens an email to the office ----------
   const contact = document.querySelector("[data-contact]");
   if (contact) {
     contact.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!contact.reportValidity()) return;
       const d = new FormData(contact);
-      const lines = [
-        "Hello Wealth House,",
-        "My name is " + String(d.get("name")).trim() + ".",
-        "I'm interested in: " + String(d.get("need")).replace(/^To /, "").toLowerCase() + "."
-      ];
-      const phone = String(d.get("phone") || "").trim();
-      if (phone) lines.push("Please call me on " + phone + ".");
-      const extra = String(d.get("comments") || "").trim();
-      if (extra) lines.push(extra);
-      const href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
-      track("lead_handoff_whatsapp", { need: d.get("need"), page: "home" });
-      window.open(href, "_blank", "noopener");
-
-      // Post-completion: the message is not sent until the visitor presses send in WhatsApp. Say so in place.
-      const status = contact.querySelector("[data-contact-status]");
-      if (status) {
-        status.replaceChildren();
-        const strong = document.createElement("strong");
-        strong.textContent = "One more step: press send in WhatsApp";
-        const p = document.createElement("p");
-        p.append("We opened WhatsApp with your message filled in. If it didn't open, ");
-        const a = document.createElement("a");
-        a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = "open WhatsApp again";
-        a.dataset.track = "lead_handoff_retry";
-        p.append(a, " or call +971 56 668 8433.");
-        status.append(strong, p);
-        status.hidden = false;
-      }
+      const body = "Name: " + d.get("name") + "\nEmail: " + d.get("email") + "\nPhone: " + d.get("phone") + "\n\n" + d.get("comments");
+      track("lead_email", { page: "home" });
+      window.location.href = "mailto:info@wealthhouseuae.com?subject=" + encodeURIComponent("Website enquiry - " + d.get("name")) + "&body=" + encodeURIComponent(body);
+      const note = contact.querySelector("[data-note]");
+      if (note) note.hidden = false;
     });
   }
 
@@ -414,5 +385,31 @@
       else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
     });
     show();
+  });
+
+  // ---------- Featured property: crossfade every 6s; pauses on hover or focus, off for reduced motion ----------
+  document.querySelectorAll("[data-featured]").forEach((root) => {
+    const slides = Array.from(root.querySelectorAll(".featured__slide"));
+    if (slides.length < 2) return;
+    let i = 0, timer = null;
+    const show = (n) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        const on = k === i;
+        s.classList.toggle("is-active", on);
+        s.setAttribute("aria-hidden", String(!on));
+        s.tabIndex = on ? 0 : -1;
+      });
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => { stop(); if (motionOK) timer = setInterval(() => show(i + 1), 6000); };
+    root.querySelector("[data-fprev]").addEventListener("click", () => { show(i - 1); start(); });
+    root.querySelector("[data-fnext]").addEventListener("click", () => { show(i + 1); start(); });
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", start);
+    show(0);
+    start();
   });
 })();
