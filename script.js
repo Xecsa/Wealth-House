@@ -450,3 +450,48 @@
   sort.addEventListener("change", order);
   document.querySelector("[data-clear]").addEventListener("click", () => { form.reset(); apply(); });
 })();
+
+/* Property details: fill property.html from assets/properties.js using ?p=<slug>. */
+(() => {
+  const root = document.querySelector("[data-property]");
+  const all = window.WH_PROPERTIES;
+  if (!root || !all) return;
+  const slug = new URLSearchParams(location.search).get("p");
+  const d = all[slug] || all[Object.keys(all)[0]];
+  const $ = (s) => root.querySelector(s);
+  const name = d.title.replace(/\s*\|\s*/g, ", ");
+  document.title = d.title + " | Wealth House";
+  $("[data-pd-title]").textContent = d.title;
+  $("[data-pd-crumb]").textContent = d.title;
+  const back = $("[data-pd-back]");
+  if (d.status === "Rent") { back.textContent = "Rent"; back.href = "rent.html"; }
+  const img = $("[data-pd-img]"); img.src = d.img; img.alt = d.alt;
+  $("[data-pd-loc]").textContent = d.loc;
+  $("[data-pd-status]").textContent = d.status === "Rent" ? "For Rent" : "For Sale";
+  $("[data-pd-price]").textContent = d.price;
+  const tpl = document.querySelector('.props .prop__stats');
+  const icons = tpl ? [...tpl.querySelectorAll("svg")].map((s) => s.outerHTML) : [];
+  const stats = [];
+  if (d.beds) stats.push([icons[0] || "", d.beds + (/^\d+$/.test(d.beds) ? (d.beds === "1" ? " Bedroom" : " Bedrooms") : "")]);
+  if (d.baths) stats.push([icons[1] || "", d.baths + (d.baths === "1" ? " Bathroom" : " Bathrooms")]);
+  if (d.size) stats.push([icons[2] || "", d.size.replace(/^AED:/, "AED ")]);
+  $("[data-pd-stats]").innerHTML = stats.map(([i, t]) => "<li>" + i + "<span></span></li>").join("");
+  [...$("[data-pd-stats]").querySelectorAll("span")].forEach((s, n) => { s.textContent = stats[n][1]; });
+  if (d.desc) { const p = $("[data-pd-desc]"); p.textContent = d.desc; p.hidden = false; }
+  if (d.features && d.features.length) {
+    const ul = $("[data-pd-chips]");
+    d.features.forEach((f) => { const li = document.createElement("li"); li.textContent = f; ul.appendChild(li); });
+    $("[data-pd-features]").hidden = false;
+  }
+  const agent = d.agent || { name: "Wael Abdul Malak", role: "Partner", phone: "+971566688433" };
+  $("[data-pd-agent]").textContent = agent.name;
+  $("[data-pd-role]").textContent = agent.role;
+  if (d.agent) { const a = $("[data-pd-agent-img]"); a.replaceWith(Object.assign(document.createElement("span"), { className: "pd__initials", textContent: agent.name.split(" ").map((w) => w[0]).join("").slice(0, 2) })); }
+  $("[data-pd-call]").href = "tel:" + agent.phone;
+  $("[data-pd-wa]").href = "https://wa.me/" + agent.phone.replace(/\D/g, "") + "?text=" + encodeURIComponent("Hi, I'm interested in " + name);
+  $("[data-pd-map]").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(d.loc);
+  document.querySelectorAll('.props .prop').forEach((c) => {
+    const l = c.querySelector(".prop__link");
+    if (l && l.getAttribute("href") === "property.html?p=" + slug) c.remove();
+  });
+})();
