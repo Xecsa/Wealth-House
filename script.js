@@ -387,11 +387,11 @@
     show();
   });
 
-  // ---------- Featured property: crossfade every 6s; pauses on hover or focus, off for reduced motion ----------
+  // ---------- Featured property: changes only when the arrows are clicked ----------
   document.querySelectorAll("[data-featured]").forEach((root) => {
     const slides = Array.from(root.querySelectorAll(".featured__slide"));
     if (slides.length < 2) return;
-    let i = 0, timer = null;
+    let i = 0;
     const show = (n) => {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => {
@@ -401,15 +401,8 @@
         s.tabIndex = on ? 0 : -1;
       });
     };
-    const stop = () => { clearInterval(timer); timer = null; };
-    const start = () => { stop(); if (motionOK) timer = setInterval(() => show(i + 1), 6000); };
-    root.querySelector("[data-fprev]").addEventListener("click", () => { show(i - 1); start(); });
-    root.querySelector("[data-fnext]").addEventListener("click", () => { show(i + 1); start(); });
-    root.addEventListener("mouseenter", stop);
-    root.addEventListener("mouseleave", start);
-    root.addEventListener("focusin", stop);
-    root.addEventListener("focusout", start);
+    root.querySelector("[data-fprev]").addEventListener("click", () => show(i - 1));
+    root.querySelector("[data-fnext]").addEventListener("click", () => show(i + 1));
     show(0);
-    start();
   });
 })();
