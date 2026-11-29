@@ -17,12 +17,54 @@ window.WH_PROPERTIES = {
   "status": "Sale",
   "price": "37,500,000",
   "type": "Villa",
-  "beds": "6",
-  "baths": "7",
+  "beds": "6 + Maids",
+  "baths": "8",
   "size": "11,500 sqft",
   "alt": "The Parkway 6 bedroom villa",
   "img": "https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=2048",
-  "loc": "The Parkway, Dubai"
+  "loc": "The Parkway, Dubai Hills Estate",
+  "desc": [
+   "Wealth House is proud to present this listing in The Parkway - Dubai Hills Estate.",
+   "The Parkway, is one of Dubai Hills Estate’s most popular communities, with independent plots designed by individual owners, plot sizes vary between 11,000 sqft - 14,000 sqft.",
+   {
+    "h": "Amenities"
+   },
+   {
+    "ul": [
+     "Plot: 11,500 sqft",
+     "BUA: 9,500 sqft",
+     "6 Bedrooms",
+     "8 Bathrooms",
+     "Maids Room",
+     "Powder Room",
+     "Fully Furnished",
+     "Complete Kitchen Appliances",
+     "Pool",
+     "Gym",
+     "Sauna",
+     "Steam Room",
+     "& much more"
+    ]
+   },
+   "Wealth House is a full service real estate brokerage. Our team provides comprehensive services for buying, selling, leasing, and private development opportunities. Our services and techniques help empower and educate our clients so they can make informed decisions towards their investment.",
+   "Mortgage Consultancy is available through Wealth House Mortgages, to get your Pre Approval, or benefit from one of our Mortgage Services, inquire now!",
+   "To book your viewing, or learn more information about this listing, please do not hesitate to contact us."
+  ],
+  "features": [
+   "6 Bedrooms",
+   "8 Bathrooms",
+   "Powder Room",
+   "Furnished",
+   "Complete Kitchen Appliances",
+   "Maids Room",
+   "Drivers Room",
+   "Pets Allowed",
+   "Pool",
+   "Gym",
+   "Sauna",
+   "Steam Room",
+   "Park View"
+  ]
  },
  "farm-gardens-ii-4-bedroom-villa": {
   "title": "Farm Gardens II | 4 Bedroom Villa",
