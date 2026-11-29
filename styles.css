@@ -474,6 +474,8 @@ h2 em {
   clip-path: inset(0 round var(--card-r)); -webkit-mask-image: -webkit-radial-gradient(white, black);
   transform: translateZ(0);
 }
+/* Equal space above and below the card, so it sits centred between the hero and the homes panel. */
+.quote + .homes.section--mist { margin-top: 0; }
 /* Smooth "squircle" corners like the reference, where the browser supports it
    (Chrome and Edge today). Others keep regular round corners at the same radius. */
 @supports (corner-shape: squircle) {
