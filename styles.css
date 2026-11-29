@@ -669,7 +669,7 @@ h2 em {
 }
 
 /* ---------- Featured listings (section 3): the original carousel, cleaned up ---------- */
-.listings { background: var(--navy); padding: 190px 60px; }
+.listings { background: var(--navy); padding: 96px 60px; }
 .carousel { position: relative; max-width: var(--max); margin: 0 auto; }
 .carousel__track {
   display: flex; gap: 2px; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -884,3 +884,13 @@ h2 em {
 .video__play svg { width: 22px; height: 22px; margin-left: 3px; }
 .carousel__arrow[disabled] { opacity: 0; pointer-events: none; }
 @media (max-width: 640px) { .carousel__arrow { display: none; } }
+
+/* ---------- Full-screen sections ----------
+   Sections 2 to 5 (mission card, listings, reviews, videos) each fill one screen, like the hero,
+   with their content centred top to bottom. */
+.quote, .listings, .videos {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+}
+/* Children keep the full width and may shrink, so the sideways carousel scrolls instead of widening the page. */
+.quote > *, .listings > *, .videos > * { width: 100%; min-width: 0; }
