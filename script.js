@@ -361,4 +361,38 @@
     window.addEventListener("resize", update);
     update();
   });
+
+  // ---------- Reviews: a stack of cards, one review in front ----------
+  document.querySelectorAll("[data-deck]").forEach((root) => {
+    const stack = root.querySelector("[data-deck-stack]");
+    const cards = Array.from(stack.children);
+    const n = cards.length;
+    if (!n) return;
+    let i = 0;
+    const show = () => {
+      cards.forEach((c, k) => {
+        const pos = (k - i + n) % n;
+        c.classList.toggle("is-front", pos === 0);
+        c.classList.toggle("is-next", pos === 1);
+        c.classList.toggle("is-prev", pos === n - 1 && n > 2);
+        c.classList.toggle("is-away", pos > 1 && pos < n - 1);
+        const front = pos === 0;
+        c.setAttribute("aria-hidden", String(!front));
+        c.inert = !front;
+      });
+    };
+    const go = (d) => { i = (i + d + n) % n; show(); };
+    root.querySelector("[data-deck-prev]").addEventListener("click", () => go(-1));
+    root.querySelector("[data-deck-next]").addEventListener("click", () => go(1));
+    // Swipe on touch screens.
+    let x0 = null;
+    stack.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+    stack.addEventListener("pointerup", (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    });
+    stack.addEventListener("pointercancel", () => { x0 = null; });
+    show();
+  });
 })();

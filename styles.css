@@ -725,61 +725,68 @@ h2 em {
   .listing, .listing img { transition: none; }
 }
 
-/* ---------- Google reviews (section 4) ---------- */
-.reviews { padding: 120px 60px; background: var(--white); }
-.reviews__head { max-width: var(--max); margin: 0 auto 48px; text-align: center; }
-.reviews__source {
-  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 7px 14px 7px 10px;
-  border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink);
+/* ---------- Google reviews (section 4): a stack of cards ---------- */
+.reviews { padding: 120px 60px; }
+.reviews__inner {
+  max-width: 1320px; margin: 0 auto; padding: 72px 40px 96px; border-radius: var(--radius-lg);
+  background: #eeeeeb;
 }
-.g-logo { width: 16px; height: 16px; flex: none; }
-.reviews__head h2 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 44px; line-height: 1.1; color: var(--zodiac); }
-.carousel--reviews { max-width: 1160px; }
-.reviews__track { gap: 20px; padding: 6px 4px 28px; scroll-padding-left: 4px; }
-.reviews__track:focus-visible { outline: 2px solid var(--zodiac); outline-offset: 4px; }
+.reviews__head, .deck { max-width: 600px; margin: 0 auto; }
+.reviews__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+.reviews__source { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 17px; font-weight: 500; line-height: 1.3; letter-spacing: 0; color: var(--ink); }
+.g-logo { width: 18px; height: 18px; flex: none; }
+.reviews__arrows { display: flex; gap: 10px; }
+
+/* Every card sits in the same grid cell, so the stack keeps the height of the longest review
+   and the section never jumps. Shorter reviews sit centred in that space. */
+.deck { display: grid; touch-action: pan-y; }
 .review {
-  --cols: 3;
-  width: calc((100% - (var(--cols) - 1) * 20px) / var(--cols)); margin: 0;
-  display: flex; flex-direction: column; padding: 28px 28px 22px;
-  background: var(--white); border: 1px solid var(--line); border-radius: 22px;
-  transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s, border-color .45s;
+  grid-area: 1 / 1; align-self: center; min-height: 300px; margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+  padding: 32px 32px 28px; border-radius: 24px; background: var(--white);
+  box-shadow: 0 1px 2px rgba(20, 28, 51, .04), 0 12px 32px rgba(20, 28, 51, .06);
+  transform-origin: 50% 60%;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .5s ease, background .5s ease, box-shadow .5s ease;
 }
-.review .stars { color: #b7791f; letter-spacing: 2px; font-size: 15px; line-height: 1; }
-.review blockquote { flex: 1; margin: 16px 0 22px; font-size: 15px; font-style: italic; line-height: 1.6; color: var(--ink); }
-.review figcaption {
-  display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line);
-}
+/* Cards behind the front one: faded, tilted, peeking out above and to the left. */
+.review:not(.is-front) { background: #f7f7f5; box-shadow: none; pointer-events: none; }
+.review:not(.is-front) > * { opacity: .3; }
+.review.is-next { z-index: 1; transform: translate(22px, -26px) rotate(3deg) scale(.96); }
+.review.is-prev { z-index: 0; transform: translate(-40px, 22px) rotate(-5deg) scale(.96); }
+.review.is-front { z-index: 2; transform: none; }
+.review.is-away { z-index: 0; opacity: 0; transform: translate(22px, -26px) rotate(3deg) scale(.96); }
+.review > * { transition: opacity .5s ease; }
+
+.review blockquote { margin: 0; }
+.review blockquote p { margin: 0; font-size: 17px; line-height: 1.55; font-style: italic; color: var(--ink); }
+.review blockquote p + p { margin-top: 14px; }
+.review figcaption { display: flex; align-items: center; gap: 16px; }
 .review__avatar {
-  display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%;
-  background: var(--zodiac); color: var(--white); font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1;
+  display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 50%;
+  background: var(--zodiac); color: var(--white); font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1;
 }
-.review__name { flex: 1; font-size: 15px; font-weight: 600; color: var(--ink); text-transform: capitalize; }
-.review .g-logo { width: 20px; height: 20px; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .review:hover { transform: translateY(-4px); border-color: transparent; box-shadow: 0 18px 40px rgba(20, 28, 51, .1); }
+.review__who { display: grid; gap: 6px; }
+.review__who strong { font-size: 16px; font-weight: 600; color: var(--ink); }
+.review .stars {
+  justify-self: start; padding: 3px 12px; border: 1px solid rgba(20, 28, 51, .25); border-radius: 999px;
+  color: #b7791f; font-size: 13px; letter-spacing: 2px; line-height: 1.4;
 }
-/* Arrows sit outside the cards where there is room, like the reference. */
-.carousel--reviews .carousel__arrow { top: calc(50% - 11px); background: var(--zodiac); }
-.carousel--reviews .carousel__arrow:hover { background: var(--navy); }
-.carousel--reviews .carousel__arrow:focus-visible { outline-color: var(--zodiac); }
-.carousel--reviews .carousel__arrow--prev { left: -72px; }
-.carousel--reviews .carousel__arrow--next { right: -72px; }
-@media (max-width: 1320px) {
-  .carousel--reviews .carousel__arrow--prev { left: 8px; }
-  .carousel--reviews .carousel__arrow--next { right: 8px; }
-}
+
 @media (max-width: 960px) {
   .reviews { padding: 90px 20px; }
-  .reviews__head h2 { font-size: 34px; }
-  .review { --cols: 2; }
+  .reviews__inner { padding: 56px 28px 80px; }
 }
 @media (max-width: 640px) {
-  .reviews { padding: 64px 20px; }
-  .reviews__head { margin-bottom: 32px; }
-  .reviews__head h2 { font-size: 30px; }
-  .review { width: 86%; padding: 24px 22px 20px; }
-  /* One long review shouldn't stretch every card on a phone. */
-  .reviews__track { align-items: flex-start; }
+  .reviews { padding: 64px 12px; }
+  .reviews__inner { padding: 40px 20px 64px; }
+  .reviews__head { margin-bottom: 36px; }
+  .review { min-height: 280px; padding: 26px 22px 22px; }
+  .review blockquote p { font-size: 15px; }
+  .review.is-next { transform: translate(10px, -18px) rotate(2deg) scale(.96); }
+  .review.is-prev { transform: translate(-12px, 16px) rotate(-3deg) scale(.96); }
+  .review.is-away { transform: translate(10px, -18px) rotate(2deg) scale(.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review, .review > * { transition: none; }
 }
 
 /* ---------- One round button style across the site ----------
