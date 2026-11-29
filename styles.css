@@ -860,15 +860,15 @@ h2 em {
 /* A soft shade only behind the words, so the photo stays clean. */
 .featured__slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 14, 28, .28) 0%, rgba(10, 14, 28, 0) 22%, rgba(10, 14, 28, 0) 50%, rgba(10, 14, 28, .55) 100%); }
 .featured__info { position: absolute; z-index: 1; left: 64px; right: 64px; bottom: 72px; text-align: center; }
-.featured h2 { margin: 0 0 12px; font-size: 36px; font-weight: 500; letter-spacing: -.01em; color: var(--white); line-height: 1.2; }
-.featured p { margin: 0; display: inline-flex; gap: 12px; align-items: center; font-size: 24px; font-weight: 400; }
+.featured h2 { margin: 0 0 10px; font-size: 28px; font-weight: 500; letter-spacing: -.01em; color: var(--white); line-height: 1.2; }
+.featured p { margin: 0; display: inline-flex; gap: 12px; align-items: center; font-size: 18px; font-weight: 400; }
 .featured .price { display: inline-flex; align-items: center; gap: 6px; font-size: inherit; font-weight: inherit; color: inherit; }
 .featured__controls { position: absolute; z-index: 2; right: 64px; bottom: 72px; display: flex; gap: 12px; }
 .featured__btn { position: relative; width: 52px; height: 52px; }
 .aed { display: inline-block; width: .95em; height: .85em; background: url("https://framerusercontent.com/images/nkLgBVa0OfOppuoLRaUWcrWv38.png") center/contain no-repeat; }
 @media (max-width: 960px) {
-  .featured h2 { font-size: 28px; }
-  .featured p { font-size: 20px; }
+  .featured h2 { font-size: 22px; }
+  .featured p { font-size: 16px; }
   .featured__info { left: 20px; right: 20px; bottom: 120px; }
   .featured__controls { right: 50%; transform: translateX(50%); bottom: 44px; }
 }
