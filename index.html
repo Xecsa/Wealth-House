@@ -13,7 +13,7 @@
   <link rel="icon" href="https://framerusercontent.com/assets/AglgAt6duhOk1vCkfN97JFscko.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -51,77 +51,86 @@
 
     <!-- Hero + search -->
     <section class="hero" id="top">
-      <!-- The still photo is the first paint everywhere. The video is added by script.js only on
-           wider screens, never with reduced motion or data saver, and always with a pause button. -->
-      <img class="hero__img" alt="" fetchpriority="high" decoding="async"
-           src="https://framerusercontent.com/images/XBDMbdNWBE287XKPpmQhxlymMb8.jpeg?scale-down-to=1024"
-           srcset="https://framerusercontent.com/images/XBDMbdNWBE287XKPpmQhxlymMb8.jpeg?scale-down-to=512 512w,
-                   https://framerusercontent.com/images/XBDMbdNWBE287XKPpmQhxlymMb8.jpeg?scale-down-to=1024 1024w,
-                   https://framerusercontent.com/images/XBDMbdNWBE287XKPpmQhxlymMb8.jpeg?scale-down-to=2048 2048w"
-           sizes="100vw">
-      <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-             data-src="https://framerusercontent.com/assets/xsu1pMOiZjvFXdgaIhopRBzsPs.mp4" hidden></video>
-      <div class="hero__shade" aria-hidden="true"></div>
-      <button class="hero__pause" type="button" aria-pressed="false" hidden data-hero-pause>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-        <span>Pause video</span>
-      </button>
-
-      <div class="hero__content wrap">
-        <p class="eyebrow eyebrow--light">Dubai homes &middot; Buy &middot; Rent &middot; Off-plan</p>
-        <h1>Your home in Dubai, found from anywhere.</h1>
-        <p class="hero__sub">Search homes for sale and rent across Dubai, then talk to one named agent on WhatsApp, wherever you are in the world.</p>
-
-        <form class="search" data-search role="search" aria-label="Search homes">
-          <div class="search__tabs" role="group" aria-label="What are you looking for?">
-            <button type="button" aria-pressed="true" data-mode="buy">Buy</button>
-            <button type="button" aria-pressed="false" data-mode="rent">Rent</button>
-            <button type="button" aria-pressed="false" data-mode="offplan">Off-plan</button>
+      <!-- Inset, rounded hero frame. The still photo is the first paint everywhere. The video is added
+           by script.js only on wider screens, never with reduced motion or data saver, and always with
+           a pause button. The search panel overlaps the bottom edge of the frame. -->
+      <div class="hero__frame">
+        <div class="hero__media">
+          <div class="hero__parallax" data-parallax>
+            <img class="hero__img" alt="" fetchpriority="high" decoding="async"
+                 src="https://framerusercontent.com/images/XBDMbdNWBE287XKPpmQhxlymMb8.jpeg?scale-down-to=1024"
+                 srcset="https://framerusercontent.com/images/XBDMbdNWBE287XKPpmQhxlymMb8.jpeg?scale-down-to=512 512w,
+                         https://framerusercontent.com/images/XBDMbdNWBE287XKPpmQhxlymMb8.jpeg?scale-down-to=1024 1024w,
+                         https://framerusercontent.com/images/XBDMbdNWBE287XKPpmQhxlymMb8.jpeg?scale-down-to=2048 2048w"
+                 sizes="100vw">
+            <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+                   data-src="https://framerusercontent.com/assets/xsu1pMOiZjvFXdgaIhopRBzsPs.mp4" hidden></video>
           </div>
-          <div class="search__bar">
-            <label class="field">
-              <span class="field__label">Location</span>
-              <span class="field__row">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>
-                <input name="location" list="communities" placeholder="Area, community or building" autocomplete="off">
-              </span>
-            </label>
-            <span class="search__div" aria-hidden="true"></span>
-            <label class="field">
-              <span class="field__label">Property type</span>
-              <span class="field__row">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>
-                <select name="type">
-                  <option value="">Any type</option>
-                  <option>Apartment</option>
-                  <option>Villa</option>
-                  <option>Townhouse</option>
-                  <option>Penthouse</option>
-                  <option>Land</option>
-                </select>
-              </span>
-            </label>
-            <span class="search__div" aria-hidden="true"></span>
-            <label class="field">
-              <span class="field__label">Budget</span>
-              <span class="field__row">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg>
-                <select name="budget" data-budget></select>
-              </span>
-            </label>
-            <button class="search__btn" type="submit">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>Search
-            </button>
-          </div>
-          <datalist id="communities">
-            <option value="Dubai Hills Estate"><option value="Downtown Dubai"><option value="Dubai Marina">
-            <option value="Palm Jumeirah"><option value="Palm Jebel Ali"><option value="Business Bay">
-            <option value="Jumeirah Village Circle (JVC)"><option value="Jumeirah Beach Residence (JBR)">
-            <option value="The Valley"><option value="Damac Lagoons"><option value="Damac Hills 2">
-            <option value="City Walk"><option value="Zabeel"><option value="Arabian Ranches">
-          </datalist>
-        </form>
+          <div class="hero__shade" aria-hidden="true"></div>
+        </div>
+        <button class="hero__pause" type="button" aria-pressed="false" hidden data-hero-pause>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <span>Pause video</span>
+        </button>
 
+        <div class="hero__content wrap">
+          <p class="eyebrow eyebrow--light hero__rise" style="--d:.05s">Dubai homes &middot; Buy &middot; Rent &middot; Off-plan</p>
+          <h1><span class="hero__line hero__rise" style="--d:.15s">Your home in Dubai,</span> <em class="hero__line hero__rise" style="--d:.3s">found from anywhere.</em></h1>
+          <p class="hero__sub hero__rise" style="--d:.45s">Search homes for sale and rent across Dubai, then talk to one named agent on WhatsApp, wherever you are in the world.</p>
+
+          <form class="search hero__rise" style="--d:.6s" data-search role="search" aria-label="Search homes">
+            <div class="search__tabs" role="group" aria-label="What are you looking for?">
+              <button type="button" aria-pressed="true" data-mode="buy">Buy</button>
+              <button type="button" aria-pressed="false" data-mode="rent">Rent</button>
+              <button type="button" aria-pressed="false" data-mode="offplan">Off-plan</button>
+            </div>
+            <div class="search__bar">
+              <label class="field">
+                <span class="field__label">Location</span>
+                <span class="field__row">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>
+                  <input name="location" list="communities" placeholder="Area, community or building" autocomplete="off">
+                </span>
+              </label>
+              <span class="search__div" aria-hidden="true"></span>
+              <label class="field">
+                <span class="field__label">Property type</span>
+                <span class="field__row">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>
+                  <select name="type">
+                    <option value="">Any type</option>
+                    <option>Apartment</option>
+                    <option>Villa</option>
+                    <option>Townhouse</option>
+                    <option>Penthouse</option>
+                    <option>Land</option>
+                  </select>
+                </span>
+              </label>
+              <span class="search__div" aria-hidden="true"></span>
+              <label class="field">
+                <span class="field__label">Budget</span>
+                <span class="field__row">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg>
+                  <select name="budget" data-budget></select>
+                </span>
+              </label>
+              <button class="search__btn" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>Search
+              </button>
+            </div>
+            <datalist id="communities">
+              <option value="Dubai Hills Estate"><option value="Downtown Dubai"><option value="Dubai Marina">
+              <option value="Palm Jumeirah"><option value="Palm Jebel Ali"><option value="Business Bay">
+              <option value="Jumeirah Village Circle (JVC)"><option value="Jumeirah Beach Residence (JBR)">
+              <option value="The Valley"><option value="Damac Lagoons"><option value="Damac Hills 2">
+              <option value="City Walk"><option value="Zabeel"><option value="Arabian Ranches">
+            </datalist>
+          </form>
+        </div>
+      </div>
+
+      <div class="hero__below wrap">
         <!-- Chip links carry the same query as the search form, so they land on the same results. -->
         <div class="chips" data-chips>
           <span class="chips__label" data-chips-label>Quick searches:</span>
@@ -135,7 +144,7 @@
 
     <!-- Trust strip -->
     <section class="trust" aria-label="Why people choose Wealth House">
-      <ul class="trust__list wrap">
+      <ul class="trust__list wrap" data-reveal-group>
         <!-- Only facts the page can back up. Add the RERA ORN, reply hours and video viewings once the client confirms them. -->
         <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></span><div><strong>Dubai real estate brokerage</strong><span>Wealth House Real Estate LLC</span></div></li>
         <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg></span><div><strong>Real people, by name</strong><span><a href="https://wealthhouseuae.com/team">Meet the team</a> before you message</span></div></li>
@@ -147,19 +156,24 @@
     <!-- Featured homes -->
     <section class="homes section section--mist" aria-labelledby="homes-title">
       <div class="wrap">
-        <div class="section__head">
+        <div class="section__head" data-reveal>
           <div>
             <p class="eyebrow">Handpicked homes</p>
-            <h2 id="homes-title">Homes our agents recommend</h2>
+            <h2 id="homes-title">Homes our agents <em>recommend</em></h2>
           </div>
-          <div class="filter" role="group" aria-label="Filter homes">
-            <button type="button" class="is-on" aria-pressed="true" data-filter="all">All</button>
-            <button type="button" aria-pressed="false" data-filter="sale">For sale</button>
-            <button type="button" aria-pressed="false" data-filter="rent">For rent</button>
+          <div class="filter__wrap">
+            <div class="filter" role="group" aria-label="Filter homes">
+              <span class="filter__thumb" aria-hidden="true"></span>
+              <button type="button" class="is-on" aria-pressed="true" data-filter="all">All</button>
+              <button type="button" aria-pressed="false" data-filter="sale">For sale</button>
+              <button type="button" aria-pressed="false" data-filter="rent">For rent</button>
+            </div>
+            <!-- Filled in by script.js after a filter change, so screen readers hear the result. -->
+            <p class="filter__count" data-filter-count role="status" aria-live="polite"></p>
           </div>
         </div>
 
-        <div class="cards" data-cards>
+        <div class="cards" data-cards data-reveal-group>
           <article class="card" data-status="sale">
             <a class="card__link" data-listing="parkway-6" href="https://wealthhouseuae.com/property/the-parkway-6-bedroom-villa" aria-label="The Parkway, 6-bedroom villa, AED 37,500,000"></a>
             <div class="card__media">
@@ -257,7 +271,7 @@
           </article>
         </div>
 
-        <div class="section__more">
+        <div class="section__more" data-reveal>
           <a class="link-arrow" href="https://wealthhouseuae.com/buy-property-dubai">All homes for sale<svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
           <a class="link-arrow" href="https://wealthhouseuae.com/rent-property-dubai">All homes for rent<svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
         </div>
@@ -267,12 +281,14 @@
     <!-- Areas -->
     <section class="areas section" aria-labelledby="areas-title">
       <div class="wrap">
-        <div class="section__head section__head--stack">
+        <div class="section__head section__head--split" data-reveal>
           <p class="eyebrow">Explore Dubai</p>
-          <h2 id="areas-title">Find the right community</h2>
-          <p class="lead">Start with four of Dubai&rsquo;s best-known communities, then ask an agent about schools, commute times and prices there.</p>
+          <div>
+            <h2 id="areas-title">Find the right <em>community</em></h2>
+            <p class="lead">Start with four of Dubai&rsquo;s best-known communities, then ask an agent about schools, commute times and prices there.</p>
+          </div>
         </div>
-        <div class="areas__grid">
+        <div class="areas__grid" data-reveal-group>
           <a class="area" data-track="area_open" href="https://wealthhouseuae.com/buy-property-dubai?location=Dubai+Hills+Estate">
             <img src="https://images.unsplash.com/photo-1721222203704-da4b946207a5?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy">
             <span class="area__text"><strong>Dubai Hills Estate</strong><span>Family villas, parks and golf</span><span class="area__cta">Homes for sale here</span></span>
@@ -293,38 +309,44 @@
       </div>
     </section>
 
-    <!-- Why Wealth House -->
-    <section class="why section section--navy" aria-labelledby="why-title">
-      <div class="wrap why__grid">
-        <div class="why__mission">
-          <p class="eyebrow eyebrow--light">Why Wealth House</p>
-          <h2 id="why-title">&ldquo;To have the most simplified and efficient service the market has to offer.&rdquo;</h2>
-          <p class="why__caption">Our mission</p>
-          <a class="pill pill--outline" href="https://wealthhouseuae.com/team">Meet the team<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <ul class="why__list">
-          <!-- Service promises (one agent to handover, reply times, video viewings) go here only once the client confirms them. -->
+    <!-- Why Wealth House: rounded dark feature panel. The mission statement lights up word by word as it scrolls into view. -->
+    <section class="why section" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="why__panel">
+          <div class="why__top">
+            <div class="why__label" data-reveal>
+              <p class="eyebrow eyebrow--light">Why Wealth House</p>
+              <p class="why__caption">Our mission</p>
+            </div>
+            <div class="why__mission">
+              <h2 id="why-title" data-words>&ldquo;To have the most simplified and efficient service the market has to offer.&rdquo;</h2>
+              <a class="pill pill--light" href="https://wealthhouseuae.com/team" data-reveal>Meet the team<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+          <ul class="why__list" data-reveal-group>
+            <!-- Service promises (one agent to handover, reply times, video viewings) go here only once the client confirms them. -->
           <li><span class="ico ico--dark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg></span><div><h3>Know who you&rsquo;re talking to</h3><p>See the agents behind Wealth House on the team page before you send a message.</p></div></li>
           <li><span class="ico ico--dark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><div><h3>Clients name their agents</h3><p>Our reviews mention the people who helped by name. Read them below.</p></div></li>
           <li><span class="ico ico--dark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-video"/></svg></span><div><h3>See inside from anywhere</h3><p>Watch property tours on video, then ask your questions on WhatsApp or by phone.</p></div></li>
-        </ul>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- Reviews -->
     <section class="reviews section" aria-labelledby="reviews-title">
       <div class="wrap">
-        <div class="section__head">
+        <div class="section__head" data-reveal>
           <div>
             <p class="eyebrow">Client reviews</p>
-            <h2 id="reviews-title">In our clients&rsquo; words</h2>
+            <h2 id="reviews-title">In our clients&rsquo; <em>words</em></h2>
           </div>
           <div class="arrows">
             <button class="round" type="button" aria-label="Previous reviews" data-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
             <button class="round" type="button" aria-label="Next reviews" data-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           </div>
         </div>
-        <div class="reviews__track" tabindex="0" role="region" aria-label="Client reviews, scroll sideways">
+        <div class="reviews__track" data-reveal tabindex="0" role="region" aria-label="Client reviews, scroll sideways">
           <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>&ldquo;I had a great experience working with Wael. Professional, knowledgeable, and always responsive throughout the entire process. He made everything smooth and stress-free.&rdquo;</blockquote><figcaption>hiba hammoud</figcaption></figure>
           <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>&ldquo;A professional team at Wealth House Real Estate LLC with clear communication, and genuine support. Highly recommended for anyone looking for reliable real estate guidance in Dubai.&rdquo;</blockquote><figcaption>Ramiz Mahmoud</figcaption></figure>
           <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>&ldquo;We had a great experience with Mustafa and his wife Muniba! We basically had an emergency and needed to move in within 2 days. We even had the keys within 24 hours.&rdquo;</blockquote><figcaption>Nora Heil</figcaption></figure>
@@ -338,11 +360,11 @@
     <!-- Videos -->
     <section class="videos section section--mist" id="tours" aria-labelledby="videos-title">
       <div class="wrap">
-        <div class="section__head section__head--stack">
+        <div class="section__head section__head--split" data-reveal>
           <p class="eyebrow">Property tours</p>
-          <h2 id="videos-title">See inside before you fly in</h2>
+          <h2 id="videos-title">See inside <em>before you fly in</em></h2>
         </div>
-        <div class="videos__grid">
+        <div class="videos__grid" data-reveal-group>
           <button class="video" type="button" data-yt="um_NZnVC9qY" aria-label="Play property tour 1 (YouTube)">
             <img src="https://i.ytimg.com/vi/um_NZnVC9qY/hqdefault.jpg" alt="" loading="lazy">
             <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -358,10 +380,10 @@
     <!-- Contact -->
     <section class="contact section" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <div class="contact__card">
+        <div class="contact__card" data-reveal>
           <div class="contact__text">
             <p class="eyebrow eyebrow--light">Ready when you are</p>
-            <h2 id="contact-title">Talk to an agent</h2>
+            <h2 id="contact-title">Talk to an <em>agent</em></h2>
             <p class="lead">Tell us what you&rsquo;re looking for and a Wealth House agent will reply on WhatsApp. Prefer to talk? Call us.</p>
             <!-- Add office hours in Dubai time here once the client confirms them. -->
             <div class="contact__actions">

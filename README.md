@@ -9,13 +9,20 @@ Static home page for Wealth House, hosted on GitHub Pages. No build step: edit t
 ## Home page structure (2026 redesign)
 
 1. Header: Buy, Rent, Sell, Mortgage, About, plus Call and WhatsApp.
-2. Hero with search in the first screen, popular searches and the visitor's last search.
+2. Hero with search in the first screen, popular searches, the visitor's last search and recently viewed homes.
 3. Trust strip: licensed brokerage, one named agent, WhatsApp reply hours, buying from abroad.
 4. Featured homes: price first, status as word plus icon, save button, sale / rent filter.
 5. Areas: Dubai Hills, Downtown, Dubai Marina, Palm Jumeirah.
 6. Why Wealth House: mission and three promises.
 7. Client reviews, property tour videos.
 8. Contact: WhatsApp, call, or a short form handed to WhatsApp (never the email app).
+
+## Look and motion (v2)
+
+- Inset, rounded hero frame; the search panel (Buy / Rent / Off-plan segmented toggle) overlaps its bottom edge. Headings pair upright Inter with an italic Cormorant accent.
+- Floating rounded header after scrolling; it hides on scroll down and returns on scroll up or keyboard focus.
+- Sections and cards fade and slide up as they enter the view (IntersectionObserver, small stagger), the hero photo has a soft parallax, the mission statement lights up word by word, the featured-homes filter has a sliding thumb, cards ease back in and a live "Showing N homes" count is announced.
+- Motion uses transform and opacity only. Nothing is hidden unless `script.js` has added `.reveal-on` to `<html>`, and all of it is off under `prefers-reduced-motion`.
 
 Clicks on elements with `data-track` and key actions (search, save, filter, video, lead) are pushed to `window.dataLayer` for analytics.
 

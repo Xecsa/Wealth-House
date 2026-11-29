@@ -64,7 +64,7 @@
   const onScroll = () => {
     const y = window.scrollY;
     const pastHero = y > Math.max(80, (hero ? hero.offsetHeight : 400) - 120);
-    nav.classList.toggle("is-solid", y > 40);
+    nav.classList.toggle("is-solid", y > 24);
     if (!nav.classList.contains("is-open")) {
       nav.classList.toggle("is-hidden", pastHero && y > lastY + 4);
       if (y < lastY - 4) nav.classList.remove("is-hidden");
@@ -202,8 +202,25 @@
   }
 
   // ---------- Featured homes filter ----------
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const filterEl = document.querySelector(".filter");
   const filterBtns = document.querySelectorAll("[data-filter]");
   const cards = document.querySelectorAll("[data-cards] .card");
+  const filterCount = document.querySelector("[data-filter-count]");
+  const thumb = filterEl ? filterEl.querySelector(".filter__thumb") : null;
+  // The sliding thumb sits behind the selected button; without JS the button itself is filled.
+  const moveThumb = () => {
+    const on = filterEl && filterEl.querySelector("button.is-on");
+    if (!thumb || !on) return;
+    filterEl.style.setProperty("--x", on.offsetLeft + "px");
+    filterEl.style.setProperty("--w", on.offsetWidth + "px");
+  };
+  if (thumb) {
+    filterEl.classList.add("has-thumb");
+    moveThumb();
+    window.addEventListener("resize", moveThumb);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveThumb);
+  }
   filterBtns.forEach((btn) => btn.addEventListener("click", () => {
     const f = btn.dataset.filter;
     filterBtns.forEach((b) => {
@@ -211,9 +228,27 @@
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-pressed", String(on));
     });
-    cards.forEach((c) => { c.hidden = f !== "all" && c.dataset.status !== f; });
+    moveThumb();
+    let shown = 0;
+    cards.forEach((c) => {
+      const hide = f !== "all" && c.dataset.status !== f;
+      c.hidden = hide;
+      c.classList.remove("is-entering");
+      if (!hide) {
+        c.classList.add("is-in");
+        c.style.setProperty("--fd", (shown * 0.07) + "s");
+        void c.offsetWidth; // restart the animation
+        c.classList.add("is-entering");
+        shown += 1;
+      }
+    });
+    if (filterCount) {
+      const what = f === "sale" ? " for sale" : f === "rent" ? " for rent" : "";
+      filterCount.textContent = "Showing " + shown + (shown === 1 ? " home" : " homes") + what;
+    }
     track("featured_filter", { filter: f });
   }));
+  cards.forEach((c) => c.addEventListener("animationend", () => c.classList.remove("is-entering")));
 
   // ---------- Save (heart) ----------
   const saved = new Set(store.get("wh:saved", []));
@@ -231,6 +266,7 @@
       if (saved.has(id)) saved.delete(id); else saved.add(id);
       store.set("wh:saved", Array.from(saved));
       render();
+      btn.classList.remove("is-pop"); void btn.offsetWidth; btn.classList.add("is-pop");
       track(saved.has(id) ? "listing_save" : "listing_unsave", { listing: id });
     });
   });
@@ -297,5 +333,78 @@
         status.hidden = false;
       }
     });
+  }
+
+  // ---------- Motion: scroll reveal, hero parallax, mission word light-up ----------
+  // Transform and opacity only. Nothing is hidden until .reveal-on is on <html>, and the CSS that hides
+  // anything only applies when the visitor has not asked for reduced motion.
+  const motionOK = !reduceMotion.matches;
+  if (motionOK && "IntersectionObserver" in window) {
+    document.querySelectorAll("[data-reveal-group]").forEach((group) => {
+      Array.from(group.children).forEach((el, i) => {
+        if (el.nodeType !== 1 || el.tagName === "TEMPLATE") return;
+        el.setAttribute("data-reveal", "");
+        el.style.setProperty("--d", (Math.min(i, 5) * 0.08) + "s");
+      });
+    });
+    const revealEls = document.querySelectorAll("[data-reveal]");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    revealEls.forEach((el) => io.observe(el));
+    document.documentElement.classList.add("reveal-on");
+    // Never leave content hidden for someone who jumps (anchor link, find in page) past it.
+    window.addEventListener("hashchange", () => revealEls.forEach((el) => el.classList.add("is-in")));
+    // If reduced motion is switched on mid-visit, show everything.
+    const showAll = () => { if (reduceMotion.matches) revealEls.forEach((el) => el.classList.add("is-in")); };
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", showAll);
+  }
+
+  // Split the mission statement into words so they can light up as it scrolls through the view.
+  const words = motionOK ? document.querySelector("[data-words]") : null;
+  let wordEls = [];
+  if (words) {
+    const text = words.textContent;
+    words.textContent = "";
+    const full = document.createElement("span");
+    full.className = "sr-only"; full.textContent = text.trim();
+    words.append(full);
+    text.trim().split(/\s+/).forEach((w, i, all) => {
+      const span = document.createElement("span");
+      span.className = "w"; span.setAttribute("aria-hidden", "true");
+      span.textContent = w;
+      words.append(span);
+      if (i < all.length - 1) words.append(" ");
+    });
+    words.classList.add("is-split");
+    wordEls = Array.from(words.querySelectorAll(".w"));
+  }
+
+  const parallax = motionOK ? document.querySelector("[data-parallax]") : null;
+  let ticking = false;
+  let litCount = 0;
+  const onMotionFrame = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    if (parallax && hero) {
+      const r = hero.getBoundingClientRect();
+      if (r.bottom > 0) parallax.style.setProperty("--py", Math.round(Math.min(-r.top, vh) * 0.12) + "px");
+    }
+    if (wordEls.length) {
+      const r = words.getBoundingClientRect();
+      // 0 when the statement's top enters the lower 10% of the view, 1 once it is in the top 40%.
+      const p = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.55)));
+      // One way only: once a word is lit it stays lit, so scrolling back up never dims the statement.
+      const lit = Math.max(litCount, Math.round(p * wordEls.length));
+      if (lit !== litCount) { litCount = lit; wordEls.forEach((w, i) => w.classList.toggle("is-lit", i < lit)); }
+    }
+  };
+  if (parallax || wordEls.length) {
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(onMotionFrame); } };
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    onMotionFrame();
   }
 })();
