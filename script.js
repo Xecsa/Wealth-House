@@ -446,8 +446,7 @@
   form.addEventListener("submit", (e) => { e.preventDefault(); apply(); grid.scrollIntoView({ behavior: "smooth", block: "start" }); });
   form.querySelectorAll("select").forEach((s) => s.addEventListener("change", apply));
   form.querySelector('[name="location"]').addEventListener("input", apply);
-  const rent = form.querySelector("[data-rent]");
-  if (rent) rent.addEventListener("change", () => { window.location.href = rent.dataset.rent; });
+  form.querySelectorAll("[data-go]").forEach((r) => r.addEventListener("change", () => { window.location.href = r.dataset.go; }));
   sort.addEventListener("change", order);
   document.querySelector("[data-clear]").addEventListener("click", () => { form.reset(); apply(); });
 })();
