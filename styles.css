@@ -726,7 +726,11 @@ h2 em {
 }
 
 /* ---------- Google reviews (section 4): a stack of cards; click the card to shuffle ---------- */
-.reviews { padding: 120px 60px 140px; overflow-x: clip; }
+.reviews {
+  /* Same height as the hero, with the stack centred in it. */
+  min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+  padding: 96px 60px; overflow-x: clip;
+}
 .reviews__head, .deck { max-width: 780px; margin: 0 auto; }
 .reviews__head { display: flex; justify-content: center; margin-bottom: 56px; }
 .reviews__source { display: inline-flex; align-items: center; gap: 12px; margin: 0; font-size: 28px; font-weight: 700; line-height: 1.15; letter-spacing: -.015em; letter-spacing: 0; color: var(--ink); }
@@ -825,13 +829,13 @@ h2 em {
 }
 
 @media (max-width: 960px) {
-  .reviews { padding: 90px 32px 110px; }
+  .reviews { padding: 96px 32px; }
   .reviews__source { font-size: 26px; }
   .review { min-height: 340px; padding: 40px 40px 34px; }
   .review blockquote p { font-size: 18px; }
 }
 @media (max-width: 640px) {
-  .reviews { padding: 64px 24px 84px; }
+  .reviews { padding: 88px 24px 64px; }
   .reviews__head { margin-bottom: 48px; }
   .reviews__source { font-size: 22px; gap: 10px; }
   .review {
