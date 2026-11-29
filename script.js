@@ -207,17 +207,6 @@
     });
   });
 
-  // ---------- Reviews arrows ----------
-  const track$ = document.querySelector(".reviews__track");
-  if (track$) {
-    const step = () => {
-      const first = track$.querySelector(".review");
-      return first ? first.getBoundingClientRect().width + 24 : track$.clientWidth;
-    };
-    document.querySelector("[data-prev]").addEventListener("click", () => track$.scrollBy({ left: -step(), behavior: "smooth" }));
-    document.querySelector("[data-next]").addEventListener("click", () => track$.scrollBy({ left: step(), behavior: "smooth" }));
-  }
-
   // ---------- YouTube: load the player only when asked ----------
   document.querySelectorAll("[data-yt]").forEach((btn) => {
     btn.addEventListener("click", () => {
