@@ -468,6 +468,10 @@ h2 em {
   position: relative; overflow: hidden; display: grid; place-items: center;
   max-width: 1320px; margin: 0 auto; height: 660px; border-radius: 10px;
   background: var(--navy); isolation: isolate;
+  /* Keep the rounded corners while the photo is scaled (Safari and Chrome can drop
+     overflow clipping on corners during a transform). */
+  clip-path: inset(0 round 10px); -webkit-mask-image: -webkit-radial-gradient(white, black);
+  transform: translateZ(0);
 }
 .quote__img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
