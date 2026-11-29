@@ -362,37 +362,51 @@
     update();
   });
 
-  // ---------- Reviews: a stack of cards, one review in front ----------
+  // ---------- Reviews: a stack of cards; click or tap the front card to shuffle to the next ----------
   document.querySelectorAll("[data-deck]").forEach((root) => {
     const stack = root.querySelector("[data-deck-stack]");
     const cards = Array.from(stack.children);
     const n = cards.length;
-    if (!n) return;
+    if (n < 2) return;
     let i = 0;
     const show = () => {
       cards.forEach((c, k) => {
         const pos = (k - i + n) % n;
-        c.classList.toggle("is-front", pos === 0);
+        const front = pos === 0;
+        c.classList.toggle("is-front", front);
         c.classList.toggle("is-next", pos === 1);
         c.classList.toggle("is-prev", pos === n - 1 && n > 2);
         c.classList.toggle("is-away", pos > 1 && pos < n - 1);
-        const front = pos === 0;
         c.setAttribute("aria-hidden", String(!front));
-        c.inert = !front;
+        c.tabIndex = front ? 0 : -1;
       });
     };
-    const go = (d) => { i = (i + d + n) % n; show(); };
-    root.querySelector("[data-deck-prev]").addEventListener("click", () => go(-1));
-    root.querySelector("[data-deck-next]").addEventListener("click", () => go(1));
-    // Swipe on touch screens.
-    let x0 = null;
-    stack.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+    const go = (d) => {
+      const leaving = cards[i];
+      const hadFocus = document.activeElement === leaving;
+      i = (i + d + n) % n;
+      if (d > 0 && motionOK) {
+        leaving.classList.add("is-shuffling");
+        leaving.addEventListener("animationend", () => leaving.classList.remove("is-shuffling"), { once: true });
+      }
+      show();
+      if (hadFocus) cards[i].focus({ preventScroll: true });
+    };
+    cards.forEach((c) => c.setAttribute("aria-roledescription", "review card, press Enter for the next review"));
+    // Swipe left or right on touch; a plain click or tap shuffles forward.
+    let x0 = null, swiped = false;
+    stack.addEventListener("pointerdown", (e) => { x0 = e.clientX; swiped = false; });
     stack.addEventListener("pointerup", (e) => {
       if (x0 === null) return;
       const dx = e.clientX - x0; x0 = null;
-      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 40) { swiped = true; go(dx < 0 ? 1 : -1); }
     });
     stack.addEventListener("pointercancel", () => { x0 = null; });
+    stack.addEventListener("click", () => { if (!swiped) go(1); swiped = false; });
+    stack.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    });
     show();
   });
 })();
