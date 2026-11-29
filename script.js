@@ -348,4 +348,28 @@
     window.addEventListener("resize", req);
     onMotionFrame();
   }
+
+  // ---------- Featured listings carousel ----------
+  document.querySelectorAll("[data-carousel]").forEach((root) => {
+    const trackEl = root.querySelector("[data-track]");
+    const prev = root.querySelector("[data-prev]");
+    const next = root.querySelector("[data-next]");
+    if (!trackEl) return;
+    // One card plus its gap. Measured from a card that is not open wider under the pointer.
+    const step = () => {
+      const item = Array.from(trackEl.children).find((c) => !c.matches(":hover")) || trackEl.children[0];
+      const gap = parseFloat(getComputedStyle(trackEl).columnGap) || 0;
+      return item ? item.getBoundingClientRect().width + gap : trackEl.clientWidth;
+    };
+    const update = () => {
+      const max = trackEl.scrollWidth - trackEl.clientWidth - 2;
+      if (prev) prev.disabled = trackEl.scrollLeft <= 2;
+      if (next) next.disabled = trackEl.scrollLeft >= max;
+    };
+    if (prev) prev.addEventListener("click", () => trackEl.scrollBy({ left: -step() }));
+    if (next) next.addEventListener("click", () => trackEl.scrollBy({ left: step() }));
+    trackEl.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
 })();
