@@ -473,7 +473,7 @@ h2 em {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   transform-origin: 50% 60%; will-change: transform;
 }
-.quote__card::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .18); }
+.quote__card::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .18); transition: background .9s ease; }
 .quote blockquote {
   position: relative; z-index: 1; margin: 0; max-width: 900px; padding: 0 24px;
   font-family: var(--serif); font-weight: 600; font-size: 40px; line-height: 1.35;
@@ -489,7 +489,18 @@ h2 em {
   .quote blockquote { font-size: 24px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-on .quote__img { transform: scale(calc(1 + (1 - var(--open)) * .22)); }
+  .quote__card { --hz: 0; }
+  .quote__img { transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+  .quote__img { transform: scale(calc(1 + var(--hz) * .05)); }
+  .reveal-on .quote__img { transform: scale(calc((1 + (1 - var(--open)) * .22) * (1 + var(--hz) * .05))); }
+  .quote blockquote { transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+}
+/* Hover (mouse and trackpad only): the photo drifts slowly closer, the shade lifts a touch
+   and the quote rises a few pixels. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .quote__card:hover { --hz: 1; }
+  .quote__card:hover::after { background: rgba(0, 0, 0, .1); }
+  .quote__card:hover blockquote { transform: translateY(-4px); }
 }
 
 /* Word-by-word light-up (scroll driven, set up by script.js only when motion is allowed) */
