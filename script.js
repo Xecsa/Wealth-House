@@ -477,14 +477,37 @@
       gallery.insertBefore(f, $("[data-pd-photos]"));
     });
   }
-  const viewer = $("[data-pd-viewer]") || document.querySelector("[data-pd-viewer]");
-  const grid = viewer.querySelector("[data-pd-viewer-grid]");
-  photos.forEach((src, i) => { const im = el("img"); im.src = src; im.alt = d.alt + " photo " + (i + 1); im.loading = "lazy"; grid.appendChild(im); });
+  // Photo viewer: one photo at a time with previous / next.
+  const viewer = $("[data-pd-viewer]");
+  const stage = viewer.querySelector("[data-pd-stage]");
+  const count = viewer.querySelector("[data-pd-count]");
+  let at = 0;
+  const show = (i) => {
+    at = (i + photos.length) % photos.length;
+    stage.src = photos[at]; stage.alt = d.alt + " photo " + (at + 1);
+    count.textContent = (at + 1) + " / " + photos.length;
+    const n = photos[(at + 1) % photos.length]; if (n) new Image().src = n;
+  };
+  const single = photos.length < 2;
+  viewer.querySelector("[data-pd-prev]").hidden = single;
+  viewer.querySelector("[data-pd-next]").hidden = single;
+  const open = (i) => { show(i); viewer.hidden = false; document.body.style.overflow = "hidden"; viewer.querySelector("[data-pd-next]").focus(); };
   const close = () => { viewer.hidden = true; document.body.style.overflow = ""; $("[data-pd-photos]").focus(); };
-  $("[data-pd-photos]").addEventListener("click", () => { viewer.hidden = false; document.body.style.overflow = "hidden"; viewer.querySelector("[data-pd-close]").focus(); });
+  $("[data-pd-photos]").addEventListener("click", () => open(0));
+  gallery.querySelectorAll(".pd__shot img").forEach((im, i) => { im.style.cursor = "zoom-in"; im.addEventListener("click", () => open(i)); });
+  viewer.querySelector("[data-pd-prev]").addEventListener("click", () => show(at - 1));
+  viewer.querySelector("[data-pd-next]").addEventListener("click", () => show(at + 1));
   viewer.querySelector("[data-pd-close]").addEventListener("click", close);
-  viewer.addEventListener("click", (e) => { if (e.target === viewer) close(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !viewer.hidden) close(); });
+  viewer.addEventListener("click", (e) => { if (e.target === viewer || e.target.classList.contains("pd__stage")) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (viewer.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowRight") show(at + 1);
+    else if (e.key === "ArrowLeft") show(at - 1);
+  });
+  let x0 = null;
+  stage.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1)); x0 = null; });
 
   // Specs, written the way the old page writes them ("6 Bedrooms + Maids", "8 Bathrooms").
   const tpl = document.querySelector(".props .prop__stats");

@@ -82,8 +82,11 @@
     </section>
 
     <div class="pd__viewer" data-pd-viewer hidden role="dialog" aria-modal="true" aria-label="All photos">
-      <button class="pd__close" type="button" data-pd-close aria-label="Close photos">&times;</button>
-      <div class="pd__viewer-grid" data-pd-viewer-grid></div>
+      <button class="featured__btn pd__close" type="button" data-pd-close aria-label="Close photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <figure class="pd__stage"><img data-pd-stage src="" alt=""></figure>
+      <button class="featured__btn pd__nav pd__nav--prev" type="button" data-pd-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="featured__btn pd__nav pd__nav--next" type="button" data-pd-next aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <p class="pd__count" data-pd-count aria-live="polite"></p>
     </div>
 
     <section class="props" aria-labelledby="rec-title">
