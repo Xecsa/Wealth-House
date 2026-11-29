@@ -727,7 +727,7 @@ h2 em {
 
 /* ---------- Google reviews (section 4): a stack of cards; click the card to shuffle ---------- */
 .reviews { padding: 120px 60px 140px; overflow-x: clip; }
-.reviews__head, .deck { max-width: 960px; margin: 0 auto; }
+.reviews__head, .deck { max-width: 780px; margin: 0 auto; }
 .reviews__head { display: flex; justify-content: center; margin-bottom: 64px; }
 .reviews__source { display: inline-flex; align-items: center; gap: 14px; margin: 0; font-size: 36px; font-weight: 700; line-height: 1.15; letter-spacing: -.015em; letter-spacing: 0; color: var(--ink); }
 .g-logo { width: 22px; height: 22px; flex: none; }
@@ -739,9 +739,9 @@ h2 em {
 .review {
   --t-next: translate(26px, -30px) rotate(3deg) scale(.96);
   --t-prev: translate(-44px, 26px) rotate(-4.5deg) scale(.96);
-  grid-area: 1 / 1; align-self: center; min-height: 460px; margin: 0;
+  grid-area: 1 / 1; align-self: center; min-height: 380px; margin: 0;
   display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
-  padding: 64px 72px 56px; border-radius: 32px;
+  padding: 48px 56px 42px; border-radius: 28px;
   /* A whisper of the brand navy, so the white card feels warm rather than stark. */
   background: linear-gradient(155deg, #ffffff 0%, #f3f5fa 55%, #e9edf6 100%);
   border: 1px solid rgba(25, 42, 84, .08);
@@ -810,15 +810,15 @@ h2 em {
 }
 
 .review blockquote { margin: 0; }
-.review blockquote p { margin: 0; font-size: 24px; line-height: 1.55; font-style: italic; color: var(--ink); }
-.review blockquote p + p { margin-top: 20px; }
+.review blockquote p { margin: 0; font-size: 20px; line-height: 1.55; font-style: italic; color: var(--ink); }
+.review blockquote p + p { margin-top: 16px; }
 .review figcaption { display: flex; align-items: center; gap: 18px; }
 .review__avatar {
-  display: grid; place-items: center; width: 68px; height: 68px; flex: none; border-radius: 50%;
-  background: var(--zodiac); color: var(--white); font-family: var(--serif); font-size: 30px; font-weight: 600; line-height: 1;
+  display: block; width: 60px; height: 60px; flex: none; border-radius: 50%; object-fit: cover;
+  background: #dde3ef;
 }
 .review__who { display: grid; gap: 6px; }
-.review__who strong { font-size: 19px; font-weight: 600; color: var(--ink); }
+.review__who strong { font-size: 17px; font-weight: 600; color: var(--ink); }
 .review .stars {
   justify-self: start; padding: 3px 12px; border: 1px solid rgba(25, 42, 84, .22); border-radius: 999px;
   color: #b7791f; font-size: 13px; letter-spacing: 2px; line-height: 1.4;
@@ -827,8 +827,8 @@ h2 em {
 @media (max-width: 960px) {
   .reviews { padding: 90px 32px 110px; }
   .reviews__source { font-size: 32px; }
-  .review { min-height: 400px; padding: 48px 44px 40px; }
-  .review blockquote p { font-size: 20px; }
+  .review { min-height: 340px; padding: 40px 40px 34px; }
+  .review blockquote p { font-size: 18px; }
 }
 @media (max-width: 640px) {
   .reviews { padding: 64px 24px 84px; }
@@ -837,10 +837,10 @@ h2 em {
   .review {
     --t-next: translate(10px, -20px) rotate(2deg) scale(.96);
     --t-prev: translate(-12px, 18px) rotate(-3deg) scale(.96);
-    min-height: 340px; padding: 32px 26px 28px; border-radius: 26px;
+    min-height: 300px; padding: 30px 24px 26px; border-radius: 24px;
   }
-  .review blockquote p { font-size: 17px; }
-  .review__avatar { width: 52px; height: 52px; font-size: 22px; }
+  .review blockquote p { font-size: 16px; }
+  .review__avatar { width: 52px; height: 52px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .review { transition: none; }
