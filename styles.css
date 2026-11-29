@@ -464,27 +464,38 @@ h2 em {
 /* ---------- Mission quote card (section 2) ---------- */
 .quote { padding: clamp(56px, 7vw, 96px) 0 0; }
 .quote__card {
-  --open: 1;                                   /* 0 = inset, 1 = open; driven by script.js */
+  --open: 1;                                   /* 0 = just entering, 1 = settled; driven by script.js */
   position: relative; overflow: hidden; display: grid; place-items: center;
-  width: calc(100% - 2 * var(--inset)); max-width: none; margin: 0 auto;
-  height: clamp(420px, 62vw, 660px); border-radius: var(--radius-lg);
-  background: var(--navy);
+  width: calc(100% - 2 * var(--inset)); margin: 0 auto;
+  height: clamp(440px, 62vw, 680px); border-radius: var(--radius-lg);
+  background: var(--navy); isolation: isolate;
 }
 .quote__img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  transform-origin: center; will-change: transform;
+  transform-origin: 50% 60%; will-change: transform;
 }
-.quote__card::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .34); }
+/* Soft vignette: darker at the edges and behind the words, so the photo keeps its depth. */
+.quote__card::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 50%, rgba(10, 14, 28, .42), rgba(10, 14, 28, .18) 70%),
+    linear-gradient(180deg, rgba(10, 14, 28, .25), rgba(10, 14, 28, 0) 35%, rgba(10, 14, 28, 0) 65%, rgba(10, 14, 28, .35));
+}
+.quote__text { position: relative; z-index: 1; margin: 0; padding: 0 24px; text-align: center; }
 .quote blockquote {
-  position: relative; z-index: 1; margin: 0; max-width: 900px; padding: 0 24px;
-  font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.35;
-  color: var(--white); text-align: center; text-wrap: balance;
+  margin: 0 auto; max-width: 18em;
+  font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.9vw, 56px);
+  line-height: 1.18; letter-spacing: -.01em; color: var(--white); text-wrap: balance;
 }
+.quote__by {
+  display: inline-flex; align-items: center; gap: 14px; margin-top: clamp(22px, 2.4vw, 32px);
+  font-size: 12px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: rgba(255, 255, 255, .82);
+}
+.quote__by::before, .quote__by::after { content: ""; width: 36px; height: 1px; background: rgba(255, 255, 255, .55); }
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-on .quote__card {
-    width: calc(100% - 2 * var(--inset) - (1 - var(--open)) * min(18vw, 260px));
-  }
-  .reveal-on .quote__img { transform: scale(calc(1 + (1 - var(--open)) * .14)); }
+  .reveal-on .quote__img { transform: scale(calc(1 + (1 - var(--open)) * .22)); }
+  .reveal-on .quote__by { opacity: 0; transform: translateY(10px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal-on .quote__by.is-in { opacity: 1; transform: none; }
 }
 
 /* Word-by-word light-up (scroll driven, set up by script.js only when motion is allowed) */
