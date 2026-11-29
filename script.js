@@ -318,21 +318,31 @@
     wordEls = Array.from(words.querySelectorAll(".w"));
   }
 
+  // Mission card: opens out and the photo settles as the card travels up the view.
+  const quoteCard = motionOK ? document.querySelector("[data-quote] .quote__card") : null;
+
   let ticking = false;
   let litCount = 0;
   const onMotionFrame = () => {
     ticking = false;
     const vh = window.innerHeight;
+    if (quoteCard) {
+      const r = quoteCard.getBoundingClientRect();
+      // 0 while the card's top is at the bottom of the view, 1 once its top reaches 25% from the top.
+      const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.75)));
+      const eased = 1 - Math.pow(1 - p, 3);
+      quoteCard.style.setProperty("--open", eased.toFixed(3));
+    }
     if (wordEls.length) {
       const r = words.getBoundingClientRect();
-      // 0 when the statement's top enters the lower 10% of the view, 1 once it is in the top 40%.
-      const p = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.55)));
+      // 0 when the statement's top is just inside the view, 1 once it reaches about the middle.
+      const p = Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.42)));
       // One way only: once a word is lit it stays lit, so scrolling back up never dims the statement.
       const lit = Math.max(litCount, Math.round(p * wordEls.length));
       if (lit !== litCount) { litCount = lit; wordEls.forEach((w, i) => w.classList.toggle("is-lit", i < lit)); }
     }
   };
-  if (wordEls.length) {
+  if (wordEls.length || quoteCard) {
     const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(onMotionFrame); } };
     window.addEventListener("scroll", req, { passive: true });
     window.addEventListener("resize", req);

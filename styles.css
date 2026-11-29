@@ -322,13 +322,6 @@ h2 em {
 .ico--dark { background: rgba(255, 255, 255, .1); color: var(--white); }
 
 /* ---------- Trust strip ---------- */
-.trust { background: var(--white); }
-.trust__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding-top: 40px; padding-bottom: 8px; }
-.trust__list li { display: flex; align-items: center; gap: 14px; padding: 6px 24px; border-left: 1px solid var(--line); }
-.trust__list li:first-child { border-left: 0; padding-left: 0; }
-.trust__list strong { display: block; font-size: 15px; font-weight: 600; color: var(--zodiac); line-height: 1.3; }
-.trust__list span:not(.ico) { display: block; font-size: 14px; color: var(--muted); line-height: 1.4; }
-.trust__list a { color: var(--zodiac); font-weight: 600; text-underline-offset: 3px; display: inline-block; padding: 12px 0; margin: -12px 0; }
 
 /* ---------- Sections ---------- */
 .section { padding: clamp(64px, 8vw, 120px) 0; }
@@ -468,10 +461,36 @@ h2 em {
 .why__list h3 { font-size: 18px; font-weight: 600; }
 .why__list p { margin-top: 6px; color: rgba(255, 255, 255, .8); }
 
+/* ---------- Mission quote card (section 2) ---------- */
+.quote { padding: clamp(56px, 7vw, 96px) 0 0; }
+.quote__card {
+  --open: 1;                                   /* 0 = inset, 1 = open; driven by script.js */
+  position: relative; overflow: hidden; display: grid; place-items: center;
+  width: calc(100% - 2 * var(--inset)); max-width: none; margin: 0 auto;
+  height: clamp(420px, 62vw, 660px); border-radius: var(--radius-lg);
+  background: var(--navy);
+}
+.quote__img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform-origin: center; will-change: transform;
+}
+.quote__card::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .34); }
+.quote blockquote {
+  position: relative; z-index: 1; margin: 0; max-width: 900px; padding: 0 24px;
+  font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.35;
+  color: var(--white); text-align: center; text-wrap: balance;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on .quote__card {
+    width: calc(100% - 2 * var(--inset) - (1 - var(--open)) * min(18vw, 260px));
+  }
+  .reveal-on .quote__img { transform: scale(calc(1 + (1 - var(--open)) * .14)); }
+}
+
 /* Word-by-word light-up (scroll driven, set up by script.js only when motion is allowed) */
 .w { transition: opacity .5s ease; }
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-on [data-words].is-split .w { opacity: .3; }
+  .reveal-on [data-words].is-split .w { opacity: .32; }
   .reveal-on [data-words].is-split .w.is-lit { opacity: 1; }
 }
 
@@ -597,8 +616,6 @@ h2 em {
   .areas__grid > .area:nth-child(3) { margin-top: -24px; }
   .area { aspect-ratio: 4 / 5; }
   .reviews__track { grid-auto-columns: calc((100% - 24px) / 2); }
-  .trust__list { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
-  .trust__list li:nth-child(3) { border-left: 0; padding-left: 0; }
 }
 
 @media (max-width: 960px) {
@@ -612,8 +629,6 @@ h2 em {
 
 /* ---------- Phone ---------- */
 @media (max-width: 640px) {
-  .trust__list { grid-template-columns: 1fr; gap: 16px; padding-top: 28px; }
-  .trust__list li { border-left: 0; padding: 0; }
   .cards { grid-template-columns: 1fr; gap: 20px; }
   .section__head { align-items: flex-start; }
   .filter__wrap { width: 100%; justify-items: start; }
