@@ -318,8 +318,9 @@
     wordEls = Array.from(words.querySelectorAll(".w"));
   }
 
-  // Mission card: opens out and the photo settles as the card travels up the view.
+  // Mission card: the photo eases out from a zoom as the card travels up the view.
   const quoteCard = motionOK ? document.querySelector("[data-quote] .quote__card") : null;
+  const quoteBy = quoteCard ? quoteCard.querySelector(".quote__by") : null;
 
   let ticking = false;
   let litCount = 0;
@@ -329,8 +330,8 @@
     if (quoteCard) {
       const r = quoteCard.getBoundingClientRect();
       // 0 while the card's top is at the bottom of the view, 1 once its top reaches 25% from the top.
-      const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.75)));
-      const eased = 1 - Math.pow(1 - p, 3);
+      const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.9)));
+      const eased = 1 - Math.pow(1 - p, 2);
       quoteCard.style.setProperty("--open", eased.toFixed(3));
     }
     if (wordEls.length) {
@@ -340,6 +341,7 @@
       // One way only: once a word is lit it stays lit, so scrolling back up never dims the statement.
       const lit = Math.max(litCount, Math.round(p * wordEls.length));
       if (lit !== litCount) { litCount = lit; wordEls.forEach((w, i) => w.classList.toggle("is-lit", i < lit)); }
+      if (quoteBy && lit >= wordEls.length) quoteBy.classList.add("is-in");
     }
   };
   if (wordEls.length || quoteCard) {
