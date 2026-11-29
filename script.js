@@ -26,29 +26,28 @@
     if (el && el.dataset.track) track(el.dataset.track, el.dataset.listing ? { listing: el.dataset.listing } : null);
   });
 
-  // ---------- Hero video: optional, pausable, never on phones, reduced motion or data saver ----------
+  // ---------- Hero video: the still paints first; the film is skipped for reduced motion and data saver ----------
   const video = document.querySelector(".hero__video");
   const pauseBtn = document.querySelector("[data-hero-pause]");
   if (video && pauseBtn && video.dataset.src) {
     const conn = navigator.connection || {};
-    const allowed = window.matchMedia("(min-width: 641px)").matches &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    const allowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
       !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || "");
     if (allowed) {
-      const label = pauseBtn.querySelector("span");
+      const fail = () => { video.hidden = true; pauseBtn.hidden = true; };
       const setPaused = (paused) => {
         pauseBtn.setAttribute("aria-pressed", String(paused));
-        label.textContent = paused ? "Play video" : "Pause video";
+        pauseBtn.setAttribute("aria-label", paused ? "Play background video" : "Pause background video");
       };
       video.addEventListener("playing", () => { video.classList.add("is-playing"); pauseBtn.hidden = false; }, { once: true });
-      video.addEventListener("error", () => { video.hidden = true; pauseBtn.hidden = true; });
+      video.addEventListener("error", fail);
       const source = document.createElement("source");
       source.src = video.dataset.src; source.type = "video/mp4";
-      source.addEventListener("error", () => { video.hidden = true; pauseBtn.hidden = true; });
+      source.addEventListener("error", fail);
       video.append(source);
       video.hidden = false;
       const p = video.play();
-      if (p && p.catch) p.catch(() => { video.hidden = true; });
+      if (p && p.catch) p.catch(fail);
       pauseBtn.addEventListener("click", () => {
         if (video.paused) { video.play(); setPaused(false); } else { video.pause(); setPaused(true); }
       });
@@ -86,120 +85,57 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
   // ---------- Search ----------
-  // One place builds result URLs, so the form, the last-search chip and quick searches agree.
   const searchUrl = (s) => {
     const params = new URLSearchParams();
     if (s.location) params.set("location", s.location);
     if (s.type) params.set("type", s.type);
     if (s.budget) params.set("price", s.budget);
-    if (s.mode === "offplan") params.set("status", "off-plan");
+    if (s.beds) params.set("beds", s.beds);
     const base = s.mode === "rent" ? RENT_URL : BUY_URL;
     const qs = params.toString();
     return qs ? base + "?" + qs : base;
   };
   const BUDGETS = {
     buy: [
-      ["", "Any price"], ["0-1000000", "Up to AED 1M"], ["1000000-3000000", "AED 1M to 3M"],
+      ["", "Price"], ["0-1000000", "Up to AED 1M"], ["1000000-3000000", "AED 1M to 3M"],
       ["3000000-5000000", "AED 3M to 5M"], ["5000000-10000000", "AED 5M to 10M"], ["10000000-", "AED 10M and above"]
     ],
     rent: [
-      ["", "Any rent"], ["0-100000", "Up to AED 100k a year"], ["100000-200000", "AED 100k to 200k a year"],
+      ["", "Price"], ["0-100000", "Up to AED 100k a year"], ["100000-200000", "AED 100k to 200k a year"],
       ["200000-400000", "AED 200k to 400k a year"], ["400000-", "AED 400k a year and above"]
     ]
   };
-  BUDGETS.offplan = BUDGETS.buy;
 
   const form = document.querySelector("[data-search]");
   if (form) {
-    const tabs = form.querySelectorAll("[data-mode]");
     const budget = form.querySelector("[data-budget]");
-    let mode = "buy";
-
+    const modeOf = () => (form.elements.mode && form.elements.mode.value === "rent" ? "rent" : "buy");
     const fillBudget = () => {
       budget.innerHTML = "";
-      BUDGETS[mode].forEach(([value, label]) => budget.add(new Option(label, value)));
+      BUDGETS[modeOf()].forEach(([value, label]) => budget.add(new Option(label, value)));
     };
-    const setMode = (next) => {
-      mode = next;
-      tabs.forEach((t) => {
-        t.setAttribute("aria-pressed", String(t.dataset.mode === mode));
-      });
-      fillBudget();
-    };
-    tabs.forEach((t) => t.addEventListener("click", () => setMode(t.dataset.mode)));
-    setMode("buy");
+    form.querySelectorAll('input[name="mode"]').forEach((r) => r.addEventListener("change", fillBudget));
+    fillBudget();
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const data = new FormData(form);
       const search = {
-        mode,
+        mode: modeOf(),
         location: String(data.get("location") || "").trim(),
         type: String(data.get("type") || ""),
-        budget: String(data.get("budget") || ""),
-        budgetLabel: budget.selectedOptions[0] ? budget.selectedOptions[0].text : ""
+        budget: String(data.get("price") || ""),
+        beds: String(data.get("beds") || "")
       };
       store.set("wh:lastSearch", search);
-      track("search_submit", { mode: search.mode, location: search.location, type: search.type, budget: search.budget });
-
+      track("search_submit", search);
       window.location.href = searchUrl(search);
     });
   }
 
-  // Recognition over recall: show the visitor's last search first.
-  const chips = document.querySelector("[data-chips]");
-  const last = store.get("wh:lastSearch", null);
-  if (chips && last && (last.location || last.type || last.budget)) {
-    const words = [];
-    words.push(last.type ? last.type + "s" : "Homes");
-    words.push(last.mode === "rent" ? "for rent" : last.mode === "offplan" ? "off-plan" : "for sale");
-    if (last.location) words.push("in " + last.location);
-    const a = document.createElement("a");
-    a.className = "chip chip--last";
-    a.href = searchUrl(last);
-    a.dataset.track = "chip_last_search";
-    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>';
-    a.append(document.createTextNode(words.join(" ")));
-    a.setAttribute("aria-label", "Your last search: " + words.join(" "));
-    const label = chips.querySelector("[data-chips-label]");
-    label.after(a);
-    label.textContent = "Last search:";
-    const popular = document.createElement("span");
-    popular.className = "chips__label";
-    popular.textContent = "Quick searches:";
-    a.after(popular);
-  }
-
-  // Recently viewed homes: kept on this device only, shown only when there are some.
-  const RECENT_KEY = "wh:recent";
   document.querySelectorAll(".card__link[data-listing]").forEach((link) => {
-    link.addEventListener("click", () => {
-      const card = link.closest(".card");
-      const title = card.querySelector("h3") ? card.querySelector("h3").textContent.trim() : link.getAttribute("aria-label");
-      const list = store.get(RECENT_KEY, []).filter((r) => r && r.id !== link.dataset.listing);
-      list.unshift({ id: link.dataset.listing, title: title, url: link.href });
-      store.set(RECENT_KEY, list.slice(0, 3));
-      track("listing_open", { listing: link.dataset.listing });
-    });
+    link.addEventListener("click", () => track("listing_open", { listing: link.dataset.listing }));
   });
-  const recent = store.get(RECENT_KEY, []).filter((r) => r && r.title && /^https:\/\//.test(r.url || ""));
-  if (chips && recent.length) {
-    const label = document.createElement("span");
-    label.className = "chips__label";
-    label.textContent = "Recently viewed:";
-    chips.prepend(label);
-    let anchor = label;
-    recent.forEach((r) => {
-      const a = document.createElement("a");
-      a.className = "chip chip--last";
-      a.href = r.url;
-      a.dataset.track = "chip_recent";
-      a.dataset.listing = r.id;
-      a.textContent = r.title;
-      anchor.after(a);
-      anchor = a;
-    });
-  }
 
   // ---------- Featured homes filter ----------
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -335,7 +271,7 @@
     });
   }
 
-  // ---------- Motion: scroll reveal, hero parallax, mission word light-up ----------
+  // ---------- Motion: scroll reveal, mission word light-up ----------
   // Transform and opacity only. Nothing is hidden until .reveal-on is on <html>, and the CSS that hides
   // anything only applies when the visitor has not asked for reduced motion.
   const motionOK = !reduceMotion.matches;
@@ -382,16 +318,11 @@
     wordEls = Array.from(words.querySelectorAll(".w"));
   }
 
-  const parallax = motionOK ? document.querySelector("[data-parallax]") : null;
   let ticking = false;
   let litCount = 0;
   const onMotionFrame = () => {
     ticking = false;
     const vh = window.innerHeight;
-    if (parallax && hero) {
-      const r = hero.getBoundingClientRect();
-      if (r.bottom > 0) parallax.style.setProperty("--py", Math.round(Math.min(-r.top, vh) * 0.12) + "px");
-    }
     if (wordEls.length) {
       const r = words.getBoundingClientRect();
       // 0 when the statement's top enters the lower 10% of the view, 1 once it is in the top 40%.
@@ -401,7 +332,7 @@
       if (lit !== litCount) { litCount = lit; wordEls.forEach((w, i) => w.classList.toggle("is-lit", i < lit)); }
     }
   };
-  if (parallax || wordEls.length) {
+  if (wordEls.length) {
     const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(onMotionFrame); } };
     window.addEventListener("scroll", req, { passive: true });
     window.addEventListener("resize", req);
