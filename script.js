@@ -320,7 +320,6 @@
 
   // Mission card: the photo eases out from a zoom as the card travels up the view.
   const quoteCard = motionOK ? document.querySelector("[data-quote] .quote__card") : null;
-  const quoteBy = quoteCard ? quoteCard.querySelector(".quote__by") : null;
 
   let ticking = false;
   let litCount = 0;
@@ -341,7 +340,6 @@
       // One way only: once a word is lit it stays lit, so scrolling back up never dims the statement.
       const lit = Math.max(litCount, Math.round(p * wordEls.length));
       if (lit !== litCount) { litCount = lit; wordEls.forEach((w, i) => w.classList.toggle("is-lit", i < lit)); }
-      if (quoteBy && lit >= wordEls.length) quoteBy.classList.add("is-in");
     }
   };
   if (wordEls.length || quoteCard) {

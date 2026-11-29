@@ -461,41 +461,35 @@ h2 em {
 .why__list h3 { font-size: 18px; font-weight: 600; }
 .why__list p { margin-top: 6px; color: rgba(255, 255, 255, .8); }
 
-/* ---------- Mission quote card (section 2) ---------- */
-.quote { padding: clamp(56px, 7vw, 96px) 0 0; }
+/* ---------- Mission quote card (section 2): original size and type ---------- */
+.quote { padding: 90px 60px; }
 .quote__card {
   --open: 1;                                   /* 0 = just entering, 1 = settled; driven by script.js */
   position: relative; overflow: hidden; display: grid; place-items: center;
-  width: calc(100% - 2 * var(--inset)); margin: 0 auto;
-  height: clamp(440px, 62vw, 680px); border-radius: var(--radius-lg);
+  max-width: 1320px; margin: 0 auto; height: 660px; border-radius: 10px;
   background: var(--navy); isolation: isolate;
 }
 .quote__img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   transform-origin: 50% 60%; will-change: transform;
 }
-/* Soft vignette: darker at the edges and behind the words, so the photo keeps its depth. */
-.quote__card::after {
-  content: ""; position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 60% 55% at 50% 50%, rgba(10, 14, 28, .42), rgba(10, 14, 28, .18) 70%),
-    linear-gradient(180deg, rgba(10, 14, 28, .25), rgba(10, 14, 28, 0) 35%, rgba(10, 14, 28, 0) 65%, rgba(10, 14, 28, .35));
-}
-.quote__text { position: relative; z-index: 1; margin: 0; padding: 0 24px; text-align: center; }
+.quote__card::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .18); }
 .quote blockquote {
-  margin: 0 auto; max-width: 18em;
-  font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.9vw, 56px);
-  line-height: 1.18; letter-spacing: -.01em; color: var(--white); text-wrap: balance;
+  position: relative; z-index: 1; margin: 0; max-width: 900px; padding: 0 24px;
+  font-family: var(--serif); font-weight: 600; font-size: 40px; line-height: 1.35;
+  color: var(--white); text-align: center; text-wrap: balance;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, .35);
 }
-.quote__by {
-  display: inline-flex; align-items: center; gap: 14px; margin-top: clamp(22px, 2.4vw, 32px);
-  font-size: 12px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: rgba(255, 255, 255, .82);
+@media (max-width: 960px) {
+  .quote { padding: 60px 20px; }
+  .quote__card { height: 460px; }
+  .quote blockquote { font-size: 30px; }
 }
-.quote__by::before, .quote__by::after { content: ""; width: 36px; height: 1px; background: rgba(255, 255, 255, .55); }
+@media (max-width: 640px) {
+  .quote blockquote { font-size: 24px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .reveal-on .quote__img { transform: scale(calc(1 + (1 - var(--open)) * .22)); }
-  .reveal-on .quote__by { opacity: 0; transform: translateY(10px); transition: opacity .8s ease, transform .8s ease; }
-  .reveal-on .quote__by.is-in { opacity: 1; transform: none; }
 }
 
 /* Word-by-word light-up (scroll driven, set up by script.js only when motion is allowed) */
