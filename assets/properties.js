@@ -47,11 +47,11 @@ window.WH_PROPERTIES = {
    "24/7 Security"
   ],
   "gallery": [
-   "https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/2wYoy5agG8mzZGvAFrnmH6hTXo.webp?scale-down-to=1024",
-   "https://framerusercontent.com/images/b8QOyUMj0Zwa662S1yKNQZ0jlYY.jpeg?scale-down-to=1024",
-   "https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/b9iYpWBmyXb6vMsBlPp5cIllso.png?scale-down-to=1024"
+   "https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/2wYoy5agG8mzZGvAFrnmH6hTXo.webp?scale-down-to=2048",
+   "https://framerusercontent.com/images/b8QOyUMj0Zwa662S1yKNQZ0jlYY.jpeg?scale-down-to=2048",
+   "https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/b9iYpWBmyXb6vMsBlPp5cIllso.png?scale-down-to=2048"
   ]
  },
  "the-parkway-6-bedroom-villa": {
@@ -108,11 +108,11 @@ window.WH_PROPERTIES = {
    "Park View"
   ],
   "gallery": [
-   "https://framerusercontent.com/images/2wYoy5agG8mzZGvAFrnmH6hTXo.webp?scale-down-to=1024",
-   "https://framerusercontent.com/images/b8QOyUMj0Zwa662S1yKNQZ0jlYY.jpeg?scale-down-to=1024",
-   "https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/b9iYpWBmyXb6vMsBlPp5cIllso.png?scale-down-to=1024",
-   "https://framerusercontent.com/images/9BIgdbcLQc8aq9txzWL6bYJqYjk.png?scale-down-to=1024"
+   "https://framerusercontent.com/images/2wYoy5agG8mzZGvAFrnmH6hTXo.webp?scale-down-to=2048",
+   "https://framerusercontent.com/images/b8QOyUMj0Zwa662S1yKNQZ0jlYY.jpeg?scale-down-to=2048",
+   "https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/b9iYpWBmyXb6vMsBlPp5cIllso.png?scale-down-to=2048",
+   "https://framerusercontent.com/images/9BIgdbcLQc8aq9txzWL6bYJqYjk.png?scale-down-to=2048"
   ]
  },
  "farm-gardens-ii-4-bedroom-villa": {
@@ -166,11 +166,11 @@ window.WH_PROPERTIES = {
    "24/7 Security"
   ],
   "gallery": [
-   "https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/b9iYpWBmyXb6vMsBlPp5cIllso.png?scale-down-to=1024",
-   "https://framerusercontent.com/images/9BIgdbcLQc8aq9txzWL6bYJqYjk.png?scale-down-to=1024",
-   "https://framerusercontent.com/images/t2dfxEqENn11pZDlPKEN4F6NU4.png?scale-down-to=1024",
-   "https://framerusercontent.com/images/Blr6yXrmG5chCThroeBgDLx74vA.jpg?scale-down-to=1024"
+   "https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/b9iYpWBmyXb6vMsBlPp5cIllso.png?scale-down-to=2048",
+   "https://framerusercontent.com/images/9BIgdbcLQc8aq9txzWL6bYJqYjk.png?scale-down-to=2048",
+   "https://framerusercontent.com/images/t2dfxEqENn11pZDlPKEN4F6NU4.png?scale-down-to=2048",
+   "https://framerusercontent.com/images/Blr6yXrmG5chCThroeBgDLx74vA.jpg?scale-down-to=2048"
   ]
  },
  "farm-gardens-1-4-bedroom-villa": {
@@ -222,11 +222,11 @@ window.WH_PROPERTIES = {
    "24/7 Security"
   ],
   "gallery": [
-   "https://framerusercontent.com/images/b9iYpWBmyXb6vMsBlPp5cIllso.png?scale-down-to=1024",
-   "https://framerusercontent.com/images/9BIgdbcLQc8aq9txzWL6bYJqYjk.png?scale-down-to=1024",
-   "https://framerusercontent.com/images/t2dfxEqENn11pZDlPKEN4F6NU4.png?scale-down-to=1024",
-   "https://framerusercontent.com/images/Blr6yXrmG5chCThroeBgDLx74vA.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=1024"
+   "https://framerusercontent.com/images/b9iYpWBmyXb6vMsBlPp5cIllso.png?scale-down-to=2048",
+   "https://framerusercontent.com/images/9BIgdbcLQc8aq9txzWL6bYJqYjk.png?scale-down-to=2048",
+   "https://framerusercontent.com/images/t2dfxEqENn11pZDlPKEN4F6NU4.png?scale-down-to=2048",
+   "https://framerusercontent.com/images/Blr6yXrmG5chCThroeBgDLx74vA.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=2048"
   ]
  },
  "the-address-residence-fountain-views-1": {
@@ -272,11 +272,11 @@ window.WH_PROPERTIES = {
    "24/7 Security"
   ],
   "gallery": [
-   "https://framerusercontent.com/assets/Uc2kw1TtCyyeQPJ1AIghdE4ABic.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/5QKqa8hSmUa9MSlTZi3DHxHlY.png?scale-down-to=1024",
-   "https://framerusercontent.com/assets/TD5lcNKvEo3YGtPrL1vgXWpvGo.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/assets/ZvbrmdYiqPtm6eQkqsIuDwIPuA.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/1sbEvkGQjnhCq6HujnntW5cDyKo.jpg?scale-down-to=1024"
+   "https://framerusercontent.com/assets/Uc2kw1TtCyyeQPJ1AIghdE4ABic.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/5QKqa8hSmUa9MSlTZi3DHxHlY.png?scale-down-to=2048",
+   "https://framerusercontent.com/assets/TD5lcNKvEo3YGtPrL1vgXWpvGo.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/assets/ZvbrmdYiqPtm6eQkqsIuDwIPuA.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/1sbEvkGQjnhCq6HujnntW5cDyKo.jpg?scale-down-to=2048"
   ]
  },
  "grand-polo-club-and-resort": {
@@ -324,11 +324,11 @@ window.WH_PROPERTIES = {
    "24/7 Security"
   ],
   "gallery": [
-   "https://framerusercontent.com/images/9BIgdbcLQc8aq9txzWL6bYJqYjk.png?scale-down-to=1024",
-   "https://framerusercontent.com/images/Blr6yXrmG5chCThroeBgDLx74vA.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/2wYoy5agG8mzZGvAFrnmH6hTXo.webp?scale-down-to=1024",
-   "https://framerusercontent.com/images/b8QOyUMj0Zwa662S1yKNQZ0jlYY.jpeg?scale-down-to=1024"
+   "https://framerusercontent.com/images/9BIgdbcLQc8aq9txzWL6bYJqYjk.png?scale-down-to=2048",
+   "https://framerusercontent.com/images/Blr6yXrmG5chCThroeBgDLx74vA.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/2wYoy5agG8mzZGvAFrnmH6hTXo.webp?scale-down-to=2048",
+   "https://framerusercontent.com/images/b8QOyUMj0Zwa662S1yKNQZ0jlYY.jpeg?scale-down-to=2048"
   ]
  },
  "the-address-residence-fountain-views-1-1-bedroom-apartment": {
@@ -376,11 +376,11 @@ window.WH_PROPERTIES = {
    "24/7 Security"
   ],
   "gallery": [
-   "https://framerusercontent.com/assets/TD5lcNKvEo3YGtPrL1vgXWpvGo.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/assets/ZvbrmdYiqPtm6eQkqsIuDwIPuA.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/1sbEvkGQjnhCq6HujnntW5cDyKo.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/assets/zpRCevO4GpnAM1nSh4bUjoXV6U.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/i6GJ0r94I6vxcuKjOwalEHDWyI.png?scale-down-to=1024"
+   "https://framerusercontent.com/assets/TD5lcNKvEo3YGtPrL1vgXWpvGo.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/assets/ZvbrmdYiqPtm6eQkqsIuDwIPuA.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/1sbEvkGQjnhCq6HujnntW5cDyKo.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/assets/zpRCevO4GpnAM1nSh4bUjoXV6U.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/i6GJ0r94I6vxcuKjOwalEHDWyI.png?scale-down-to=2048"
   ]
  },
  "eden-4-bedroom-villa": {
@@ -430,11 +430,11 @@ window.WH_PROPERTIES = {
    "24/7 Security"
   ],
   "gallery": [
-   "https://framerusercontent.com/images/Blr6yXrmG5chCThroeBgDLx74vA.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/2wYoy5agG8mzZGvAFrnmH6hTXo.webp?scale-down-to=1024",
-   "https://framerusercontent.com/images/b8QOyUMj0Zwa662S1yKNQZ0jlYY.jpeg?scale-down-to=1024",
-   "https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=1024"
+   "https://framerusercontent.com/images/Blr6yXrmG5chCThroeBgDLx74vA.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/2wYoy5agG8mzZGvAFrnmH6hTXo.webp?scale-down-to=2048",
+   "https://framerusercontent.com/images/b8QOyUMj0Zwa662S1yKNQZ0jlYY.jpeg?scale-down-to=2048",
+   "https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=2048"
   ]
  },
  "parkway-vistas-7-bedroom-villa": {
@@ -483,11 +483,11 @@ window.WH_PROPERTIES = {
    "24/7 Security"
   ],
   "gallery": [
-   "https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/b8QOyUMj0Zwa662S1yKNQZ0jlYY.jpeg?scale-down-to=1024",
-   "https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/b9iYpWBmyXb6vMsBlPp5cIllso.png?scale-down-to=1024",
-   "https://framerusercontent.com/images/9BIgdbcLQc8aq9txzWL6bYJqYjk.png?scale-down-to=1024"
+   "https://framerusercontent.com/images/FutkcaOGi265PjL5lGBGWC3DaE.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/b8QOyUMj0Zwa662S1yKNQZ0jlYY.jpeg?scale-down-to=2048",
+   "https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/b9iYpWBmyXb6vMsBlPp5cIllso.png?scale-down-to=2048",
+   "https://framerusercontent.com/images/9BIgdbcLQc8aq9txzWL6bYJqYjk.png?scale-down-to=2048"
   ]
  },
  "farm-gardens-4-bedroom-villa": {
@@ -536,11 +536,11 @@ window.WH_PROPERTIES = {
    "24/7 Security"
   ],
   "gallery": [
-   "https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/2wYoy5agG8mzZGvAFrnmH6hTXo.webp?scale-down-to=1024",
-   "https://framerusercontent.com/images/b8QOyUMj0Zwa662S1yKNQZ0jlYY.jpeg?scale-down-to=1024",
-   "https://framerusercontent.com/images/9BIgdbcLQc8aq9txzWL6bYJqYjk.png?scale-down-to=1024",
-   "https://framerusercontent.com/images/t2dfxEqENn11pZDlPKEN4F6NU4.png?scale-down-to=1024"
+   "https://framerusercontent.com/images/UB9EZSYO6vC6HmtkSVWhh1yY.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/2wYoy5agG8mzZGvAFrnmH6hTXo.webp?scale-down-to=2048",
+   "https://framerusercontent.com/images/b8QOyUMj0Zwa662S1yKNQZ0jlYY.jpeg?scale-down-to=2048",
+   "https://framerusercontent.com/images/9BIgdbcLQc8aq9txzWL6bYJqYjk.png?scale-down-to=2048",
+   "https://framerusercontent.com/images/t2dfxEqENn11pZDlPKEN4F6NU4.png?scale-down-to=2048"
   ]
  },
  "address-residence-fountain-views-2": {
@@ -585,11 +585,11 @@ window.WH_PROPERTIES = {
    "24/7 Security"
   ],
   "gallery": [
-   "https://framerusercontent.com/assets/zpRCevO4GpnAM1nSh4bUjoXV6U.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/i6GJ0r94I6vxcuKjOwalEHDWyI.png?scale-down-to=1024",
-   "https://framerusercontent.com/assets/Uc2kw1TtCyyeQPJ1AIghdE4ABic.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/5QKqa8hSmUa9MSlTZi3DHxHlY.png?scale-down-to=1024",
-   "https://framerusercontent.com/assets/TD5lcNKvEo3YGtPrL1vgXWpvGo.jpg?scale-down-to=1024"
+   "https://framerusercontent.com/assets/zpRCevO4GpnAM1nSh4bUjoXV6U.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/i6GJ0r94I6vxcuKjOwalEHDWyI.png?scale-down-to=2048",
+   "https://framerusercontent.com/assets/Uc2kw1TtCyyeQPJ1AIghdE4ABic.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/5QKqa8hSmUa9MSlTZi3DHxHlY.png?scale-down-to=2048",
+   "https://framerusercontent.com/assets/TD5lcNKvEo3YGtPrL1vgXWpvGo.jpg?scale-down-to=2048"
   ]
  },
  "one-za-abeel-the-residences-2-bedroom-apartment": {
@@ -635,11 +635,11 @@ window.WH_PROPERTIES = {
    "Spacious Living and Dining Area"
   ],
   "gallery": [
-   "https://framerusercontent.com/images/i6GJ0r94I6vxcuKjOwalEHDWyI.png?scale-down-to=1024",
-   "https://framerusercontent.com/assets/Uc2kw1TtCyyeQPJ1AIghdE4ABic.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/5QKqa8hSmUa9MSlTZi3DHxHlY.png?scale-down-to=1024",
-   "https://framerusercontent.com/assets/ZvbrmdYiqPtm6eQkqsIuDwIPuA.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/1sbEvkGQjnhCq6HujnntW5cDyKo.jpg?scale-down-to=1024"
+   "https://framerusercontent.com/images/i6GJ0r94I6vxcuKjOwalEHDWyI.png?scale-down-to=2048",
+   "https://framerusercontent.com/assets/Uc2kw1TtCyyeQPJ1AIghdE4ABic.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/5QKqa8hSmUa9MSlTZi3DHxHlY.png?scale-down-to=2048",
+   "https://framerusercontent.com/assets/ZvbrmdYiqPtm6eQkqsIuDwIPuA.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/1sbEvkGQjnhCq6HujnntW5cDyKo.jpg?scale-down-to=2048"
   ]
  },
  "vida-dubai-mall-tower-2-2-bedroom-apartment": {
@@ -690,11 +690,11 @@ window.WH_PROPERTIES = {
    "phone": "+971558374979"
   },
   "gallery": [
-   "https://framerusercontent.com/assets/Uc2kw1TtCyyeQPJ1AIghdE4ABic.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/5QKqa8hSmUa9MSlTZi3DHxHlY.png?scale-down-to=1024",
-   "https://framerusercontent.com/assets/TD5lcNKvEo3YGtPrL1vgXWpvGo.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/1sbEvkGQjnhCq6HujnntW5cDyKo.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/assets/zpRCevO4GpnAM1nSh4bUjoXV6U.jpg?scale-down-to=1024"
+   "https://framerusercontent.com/assets/Uc2kw1TtCyyeQPJ1AIghdE4ABic.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/5QKqa8hSmUa9MSlTZi3DHxHlY.png?scale-down-to=2048",
+   "https://framerusercontent.com/assets/TD5lcNKvEo3YGtPrL1vgXWpvGo.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/1sbEvkGQjnhCq6HujnntW5cDyKo.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/assets/zpRCevO4GpnAM1nSh4bUjoXV6U.jpg?scale-down-to=2048"
   ]
  },
  "palace-beach-residence-tower-1-1-bedroom-apartment": {
@@ -741,11 +741,11 @@ window.WH_PROPERTIES = {
    "To book your viewing, or learn more information about this listing, please do not hesitate to contact us."
   ],
   "gallery": [
-   "https://framerusercontent.com/images/5QKqa8hSmUa9MSlTZi3DHxHlY.png?scale-down-to=1024",
-   "https://framerusercontent.com/assets/TD5lcNKvEo3YGtPrL1vgXWpvGo.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/assets/ZvbrmdYiqPtm6eQkqsIuDwIPuA.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/1sbEvkGQjnhCq6HujnntW5cDyKo.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/i6GJ0r94I6vxcuKjOwalEHDWyI.png?scale-down-to=1024"
+   "https://framerusercontent.com/images/5QKqa8hSmUa9MSlTZi3DHxHlY.png?scale-down-to=2048",
+   "https://framerusercontent.com/assets/TD5lcNKvEo3YGtPrL1vgXWpvGo.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/assets/ZvbrmdYiqPtm6eQkqsIuDwIPuA.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/1sbEvkGQjnhCq6HujnntW5cDyKo.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/i6GJ0r94I6vxcuKjOwalEHDWyI.png?scale-down-to=2048"
   ]
  },
  "terraces-marasi-drive-1-bedroom-apartment": {
@@ -792,11 +792,11 @@ window.WH_PROPERTIES = {
    "To book your viewing, or learn more information about this listing, please do not hesitate to contact us."
   ],
   "gallery": [
-   "https://framerusercontent.com/assets/TD5lcNKvEo3YGtPrL1vgXWpvGo.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/assets/ZvbrmdYiqPtm6eQkqsIuDwIPuA.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/1sbEvkGQjnhCq6HujnntW5cDyKo.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/assets/zpRCevO4GpnAM1nSh4bUjoXV6U.jpg?scale-down-to=1024",
-   "https://framerusercontent.com/images/i6GJ0r94I6vxcuKjOwalEHDWyI.png?scale-down-to=1024"
+   "https://framerusercontent.com/assets/TD5lcNKvEo3YGtPrL1vgXWpvGo.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/assets/ZvbrmdYiqPtm6eQkqsIuDwIPuA.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/1sbEvkGQjnhCq6HujnntW5cDyKo.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/assets/zpRCevO4GpnAM1nSh4bUjoXV6U.jpg?scale-down-to=2048",
+   "https://framerusercontent.com/images/i6GJ0r94I6vxcuKjOwalEHDWyI.png?scale-down-to=2048"
   ]
  }
 };
