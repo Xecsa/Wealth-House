@@ -201,6 +201,22 @@
     });
   });
 
+  // ---------- YouTube: HD stills ----------
+  // Tiles ask for maxresdefault (1280x720). Videos without an HD still get a 120x90 grey placeholder
+  // in its place, so step down to sddefault (640x480) and then hqdefault (480x360); those two are 4:3
+  // with black bars, which .is-letterboxed crops off.
+  document.querySelectorAll("img[data-yt-thumb]").forEach((im) => {
+    const steps = ["sddefault", "hqdefault"];
+    const check = () => {
+      if (im.naturalWidth > 120 || !steps.length) return;
+      im.src = im.src.replace(/\/[a-z]+default\.jpg$/, "/" + steps.shift() + ".jpg");
+      im.classList.add("is-letterboxed");
+    };
+    im.addEventListener("load", check);
+    im.addEventListener("error", check);
+    if (im.complete && im.naturalWidth) check();
+  });
+
   // ---------- YouTube: load the player only when asked ----------
   document.querySelectorAll("[data-yt]").forEach((btn) => {
     btn.addEventListener("click", () => {

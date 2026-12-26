@@ -879,9 +879,13 @@ h2 em {
 .videos { padding: 96px 64px; color: var(--white); background: var(--navy); }
 .videos__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-width: 1200px; margin: 0 auto; }
 .video { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; padding: 0; border: 0; overflow: hidden; background: #000; cursor: pointer; }
-/* YouTube stills carry black bars; scaling crops them off the square tile. */
-.video img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.34); transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .3s; opacity: .92; }
-.video:hover img { transform: scale(1.4); opacity: 1; }
+/* The HD still (maxresdefault, 1280x720) has no black bars, so it fills the square tile as is.
+   If a video has no HD still, script.js falls back to the 4:3 one and adds .is-letterboxed,
+   which scales the picture up to crop its black bars off. */
+.video img { width: 100%; height: 100%; object-fit: cover; transform: scale(1); transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .3s; opacity: .92; }
+.video:hover img { transform: scale(1.05); opacity: 1; }
+.video img.is-letterboxed { transform: scale(1.34); }
+.video:hover img.is-letterboxed { transform: scale(1.4); }
 .video__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .video:hover .video__play { transform: translate(-50%, -50%); }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
